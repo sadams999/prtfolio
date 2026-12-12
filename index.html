@@ -572,7 +572,7 @@
    gradient: any two hex colors for the placeholder thumbnail
    (used until you swap in a real screenshot — see note below)
    ========================================================= */
-const projects = [
+const projects = [ { title: "AccessLens", category: "web design", tags: ["accessibility", "ux design", "figma"], gradient: ["#EDE7F6", "#C7BEEA"], desc: "An interactive Figma prototype that turns a GAFutures accessibility audit into a learning tool for new designers and developers.", link: "https://www.figma.com/proto/TANorDeMsGpDvcXF75Dteg/-LMC-3206--Resource-Build?node-id=1-7&p=f&t=9lwsjwXTvniYR6Mg-1&scaling=min-zoom&content-scaling=fixed&page-id=1%3A2&starting-point-node-id=1%3A7", study: "accesslens-case-study.html" },
   {
     title: "Notion Theme Generator",
     category: "web design",
@@ -658,7 +658,7 @@ function renderProjects(list){
         <h3>${p.title}</h3>
         <p>${p.desc.slice(0,90)}${p.desc.length>90?'…':''}</p>
         <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-        <span class="card-link">&gt; view details</span>
+        ${p.study ? '<button type="button" class="card-link" aria-label="View AccessLens details">&gt; view details</button>' : '<span class="card-link">&gt; view details</span>'}
       </div>`;
     card.addEventListener('click', () => openModal(p));
     grid.appendChild(card);
@@ -689,7 +689,18 @@ function openModal(p){
   document.getElementById('modalTags').innerHTML = p.tags.map(t=>`<span class="tag">${t}</span>`).join('');
   const linkEl = document.getElementById('modalLink');
   if(p.link){ linkEl.style.display='inline'; linkEl.href=p.link; } else { linkEl.style.display='none'; }
-  overlay.classList.add('open');
+  linkEl.textContent = p.study ? '> open Figma prototype' : '> view live project';
+const linkRow = linkEl.parentElement;
+linkRow.querySelector('.project-study-link')?.remove();
+if (p.study) {
+  const studyLink = document.createElement('a');
+  studyLink.className = 'card-link project-study-link';
+  studyLink.href = p.study;
+  studyLink.textContent = '> view case study';
+  studyLink.style.marginInlineStart = '1rem';
+  linkRow.append(studyLink);
+}
+overlay.classList.add('open');
 }
 document.getElementById('modalClose').addEventListener('click', ()=>overlay.classList.remove('open'));
 overlay.addEventListener('click', e => { if(e.target===overlay) overlay.classList.remove('open'); });
