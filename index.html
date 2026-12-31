@@ -471,25 +471,33 @@
     .wrap{ padding:48px 18px 0; }
   }
   /* Elsewhere: prototype wordmark and UI imagery; shared project card styles */
-  .elsewhere-card .card-media,.modal-media:has(.elsewhere-cover){padding:0;overflow:hidden}
+  .elsewhere-card .card-media,.modal-media:has(.elsewhere-cover){padding:0;overflow:hidden;container-type:inline-size}
   .elsewhere-cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;width:100%;height:100%;overflow:hidden;position:relative;letter-spacing:normal;background:linear-gradient(120deg,#f7f6f2 0%,#f7f6f2 51%,#e8d3c9 100%)}
-  .elsewhere-brand{display:block;width:100%;max-width:244px;height:auto;mix-blend-mode:multiply}
-  .elsewhere-brand-wrap{padding:14px 0 14px 12px;z-index:2}
+  /* Keep the original symbol, but render both wordmark lines as live text. */
+  .elsewhere-brand-wrap{display:flex;align-items:center;gap:clamp(5px,1.8cqw,10px);padding:12px 0 12px clamp(8px,3cqw,18px);min-width:0;z-index:2;text-align:left}
+  .elsewhere-icon{display:block;flex:none;position:relative;width:clamp(29px,12.3cqw,68px);aspect-ratio:1;overflow:hidden;mix-blend-mode:multiply}
+  .elsewhere-icon img{position:absolute;display:block;left:-7.35%;top:-11.76%;width:329.42%;max-width:none;height:auto}
+  .elsewhere-brand{display:flex;flex-direction:column;gap:2px;min-width:0;color:#272321}
+  .elsewhere-wordmark{display:block;font-family:'Bodoni Moda','Times New Roman',serif;font-weight:400;font-size:clamp(19px,7.05cqw,38px);line-height:1.04;letter-spacing:-.035em;white-space:nowrap}
+  .elsewhere-tagline{display:block;color:#514a44;font-family:'Inter',sans-serif;font-weight:500;font-size:clamp(7px,1.75cqw,10px);line-height:1.4;letter-spacing:.14em;white-space:nowrap}
+  @container (max-width:300px){.elsewhere-tagline{letter-spacing:.08em}}
   .elsewhere-phones{height:100%;position:relative;min-width:0;overflow:hidden}
   .elsewhere-phones img{width:61%;height:auto;position:absolute;border-radius:9px;border:1px solid #cfc0b7;box-shadow:0 8px 18px #64473b35}
   .elsewhere-phones img:first-child{top:6%;left:4%;transform:rotate(-8deg)}
   .elsewhere-phones img:last-child{top:21%;left:38%;transform:rotate(7deg)}
   .modal-media .elsewhere-cover{grid-template-columns:1fr 1fr}
-  .modal-media .elsewhere-brand-wrap{padding-left:2rem}
+  .modal-media .elsewhere-brand-wrap{padding-left:clamp(8px,3cqw,26px)}
   .modal-media .elsewhere-phones img{width:min(55%,147px)}
   /* AccessLens: prototype brand and desktop UI; shared project card styles */
-  .accesslens-card .card-media,.modal-media:has(.accesslens-cover){padding:0;overflow:hidden}
+  .accesslens-card .card-media,.modal-media:has(.accesslens-cover){padding:0;overflow:hidden;container-type:inline-size}
   .accesslens-cover{position:relative;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;width:100%;height:100%;background:linear-gradient(120deg,#221731 0%,#221731 48%,#5533a6 100%);overflow:hidden;letter-spacing:normal}
-  .accesslens-brand-wrap{padding:12px 0 12px 10px;z-index:2}
-  .accesslens-brand{display:block;width:100%;max-width:190px;height:auto;border-radius:4px}
+  .accesslens-brand-wrap{display:flex;align-items:center;gap:clamp(4px,1.35cqw,8px);padding:12px 0 12px clamp(7px,3cqw,18px);min-width:0;z-index:2;text-align:left}
+  .accesslens-icon{display:block;flex:none;position:relative;width:clamp(23px,8.15cqw,44px);aspect-ratio:1;overflow:hidden;border-radius:9px}
+  .accesslens-icon img{position:absolute;display:block;left:-16.28%;top:-23.26%;width:441.86%;max-width:none;height:auto}
+  .accesslens-brand{display:block;color:#fff;font-family:'Inter',system-ui,sans-serif;font-size:clamp(13px,5.05cqw,28px);font-weight:600;line-height:1.12;letter-spacing:-.025em;white-space:nowrap}
   .accesslens-preview{position:relative;height:100%;min-width:0}
   .accesslens-preview img{display:block;position:absolute;width:112%;max-width:330px;height:auto;left:2%;top:50%;transform:translateY(-50%) rotate(-5deg);border:2px solid #bc9ded;border-radius:7px;box-shadow:0 8px 22px #100c1c70}
-  .modal-media .accesslens-brand-wrap{padding-left:24px}
+  .modal-media .accesslens-brand-wrap{padding-left:clamp(7px,3cqw,24px)}
   .modal-media .accesslens-preview img{width:95%}
   /* UWorld — original prototype wordmark and dashboard, shared project card styles. */
   .uworld-card .card-media,.modal-media:has(.uworld-cover){padding:0;overflow:hidden}
@@ -510,12 +518,9 @@
   .gafutures-preview img{display:block;position:absolute;width:121%;max-width:355px;height:auto;left:3%;top:50%;transform:translateY(-50%) rotate(-5deg);border:2px solid #aecfe2;border-radius:7px;box-shadow:0 8px 22px #162b4040}
   .modal-media .gafutures-brand-wrap{padding-left:24px}
   .modal-media .gafutures-preview img{width:95%}
-  .featured-grid .elsewhere-brand{max-width:260px}
-  .featured-grid .elsewhere-brand-wrap{padding-left:18px}
   .featured-grid .elsewhere-phones img{width:48%;max-width:135px}
   .featured-grid .elsewhere-phones img:last-child{left:42%}
-  .featured-grid .accesslens-brand{max-width:230px}
-  .featured-grid .accesslens-brand-wrap,.featured-grid .uworld-brand-wrap,.featured-grid .gafutures-brand-wrap{padding-left:18px}
+  .featured-grid .uworld-brand-wrap,.featured-grid .gafutures-brand-wrap{padding-left:18px}
   .featured-grid .accesslens-preview img,.featured-grid .uworld-preview img,.featured-grid .gafutures-preview img{max-width:420px;width:110%}
   .featured-grid .uworld-brand,.featured-grid .gafutures-brand{font-size:clamp(24px,3.1vw,36px)}
   @media(max-width:560px){.featured-grid .uworld-brand,.featured-grid .gafutures-brand{font-size:clamp(22px,6.3vw,30px)}.featured-grid .elsewhere-phones img{width:53%}}
@@ -540,8 +545,8 @@
   </div>
   <nav class="hero-nav" aria-label="Portfolio sections">
     <a href="#projects">ux design</a>
-    <a href="#creative">creative computing</a>
     <a href="#websites">web experience</a>
+    <a href="#creative">creative computing</a>
     <a href="#resume">resume</a>
   </nav>
 </header>
@@ -560,17 +565,6 @@
     <div class="grid featured-grid" id="projectGrid"></div>
   </section>
 
-  <!-- ============ CREATIVE COMPUTING ============ -->
-  <section id="creative" aria-labelledby="creative-heading">
-    <div class="section-head">
-      <div>
-        <h2 id="creative-heading">Creative Computing &amp; Development</h2>
-      </div>
-      <p class="section-sub">Interactive experiments demonstrating programming, creative problem-solving, and technical implementation.</p>
-    </div>
-    <div class="grid" id="creativeGrid"></div>
-  </section>
-
   <!-- ============ PROFESSIONAL WEB EXPERIENCE ============ -->
   <section id="websites" aria-labelledby="web-heading">
     <div class="section-head">
@@ -580,6 +574,17 @@
       <p class="section-sub">Web development, content management, and real-world digital experiences.</p>
     </div>
     <div class="site-grid" id="siteGrid"></div>
+  </section>
+
+  <!-- ============ CREATIVE COMPUTING ============ -->
+  <section id="creative" aria-labelledby="creative-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="creative-heading">Creative Computing &amp; Development</h2>
+      </div>
+      <p class="section-sub">Interactive experiments demonstrating programming, creative problem-solving, and technical implementation.</p>
+    </div>
+    <div class="grid" id="creativeGrid"></div>
   </section>
 
   <!-- ============ RESUME ============ -->
@@ -746,10 +751,10 @@ function projectMediaContent(p){
     return '<div class="uworld-cover"><div class="uworld-brand-wrap"><span class="uworld-brand" aria-hidden="true">UWorld</span></div><div class="uworld-preview" aria-hidden="true"><img src="assets/uworld/dashboard.webp" width="1363" height="900" alt=""></div></div>';
   }
   if (p.cover === "accesslens") {
-    return '<div class="accesslens-cover"><div class="accesslens-brand-wrap"><img class="accesslens-brand" src="assets/accesslens/brand.webp" alt="AccessLens" width="190" height="64"></div><div class="accesslens-preview" aria-hidden="true"><img src="assets/accesslens/dashboard.webp" width="1040" height="640" alt=""></div></div>';
+    return '<div class="accesslens-cover"><div class="accesslens-brand-wrap" aria-hidden="true"><span class="accesslens-icon"><img src="assets/accesslens/brand.webp" alt="" width="190" height="64"></span><span class="accesslens-brand">AccessLens</span></div><div class="accesslens-preview" aria-hidden="true"><img src="assets/accesslens/dashboard.webp" width="1040" height="640" alt=""></div></div>';
   }
   if (p.cover === "elsewhere") {
-    return '<div class="elsewhere-cover"><div class="elsewhere-brand-wrap"><img class="elsewhere-brand" src="assets/elsewhere/brand.webp" alt="Elsewhere — Make room for life" width="224" height="80"></div><div class="elsewhere-phones" aria-hidden="true"><img src="assets/elsewhere/dashboard.webp" width="390" height="868" alt=""><img src="assets/elsewhere/goals.webp" width="390" height="868" alt=""></div></div>';
+    return '<div class="elsewhere-cover"><div class="elsewhere-brand-wrap" aria-hidden="true"><span class="elsewhere-icon"><img src="assets/elsewhere/brand.webp" alt="" width="224" height="80"></span><span class="elsewhere-brand"><span class="elsewhere-wordmark">Elsewhere</span><span class="elsewhere-tagline">MAKE ROOM FOR LIFE</span></span></div><div class="elsewhere-phones" aria-hidden="true"><img src="assets/elsewhere/dashboard.webp" width="390" height="868" alt=""><img src="assets/elsewhere/goals.webp" width="390" height="868" alt=""></div></div>';
   }
   return p.image ? '' : '<span class="text-preview" aria-hidden="true">Interactive chatbot</span>';
 }
