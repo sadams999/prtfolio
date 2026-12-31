@@ -503,6 +503,15 @@
   .accesslens-preview img{display:block;position:absolute;width:112%;max-width:330px;height:auto;left:2%;top:50%;transform:translateY(-50%) rotate(-5deg);border:2px solid #bc9ded;border-radius:7px;box-shadow:0 8px 22px #100c1c70}
   .modal-media .accesslens-brand-wrap{padding-left:24px}
   .modal-media .accesslens-preview img{width:95%}
+  /* UWorld — original prototype wordmark and dashboard, shared project card styles. */
+  .uworld-card .card-media,.modal-media:has(.uworld-cover){padding:0;overflow:hidden}
+  .uworld-cover{position:relative;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;width:100%;height:100%;background:linear-gradient(120deg,#f2f5fa 0%,#f2f5fa 48%,#d4e5f4 100%);overflow:hidden;letter-spacing:normal}
+  .uworld-brand-wrap{padding:12px 0 12px 15px;z-index:2}
+  .uworld-brand{display:block;width:100%;max-width:146px;height:auto;mix-blend-mode:multiply}
+  .uworld-preview{position:relative;height:100%;min-width:0}
+  .uworld-preview img{display:block;position:absolute;width:112%;max-width:330px;height:auto;left:2%;top:50%;transform:translateY(-50%) rotate(-5deg);border:2px solid #b1cce0;border-radius:7px;box-shadow:0 8px 22px #162b4040}
+  .modal-media .uworld-brand-wrap{padding-left:24px}
+  .modal-media .uworld-preview img{width:95%}
   /* Case-study controls */
   .card-details-button{
     align-self:flex-start; border:0; padding:0; background:transparent;
@@ -616,6 +625,17 @@ const projects = [ { title: "AccessLens", category: "web design", tags: ["access
     directStudy: true
   },
   {
+    title: "UWorld Redesign",
+    category: "product design",
+    tags: ["edtech", "ux research", "accessibility"],
+    gradient: ["#F2F5FA", "#D4E5F4"],
+    cover: "uworld",
+    desc: "An academic redesign concept that makes exam preparation more accessible through flexible study tools and audio-visual learning support.",
+    link: "https://www.figma.com/proto/qoRyLHGxa5kABXSOqLIzEQ/EdTech--Project-Assignment-4---Figma-Prototype-1--Copy-?node-id=1-27&p=f&t=uRNDPpGpAH78okzk-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A27",
+    study: "uworld-case-study.html",
+    directStudy: true
+  },
+  {
     title: "Notion Theme Generator",
     category: "web design",
     tags: ["notion", "widget", "javascript"],
@@ -691,6 +711,9 @@ function mediaCSS(p){
 }
 
 function projectMediaContent(p){
+  if (p.cover === "uworld") {
+    return '<div class="uworld-cover"><div class="uworld-brand-wrap"><img class="uworld-brand" src="assets/uworld/brand.webp" alt="UWorld" width="122" height="39"></div><div class="uworld-preview" aria-hidden="true"><img src="assets/uworld/dashboard.webp" width="1363" height="900" alt=""></div></div>';
+  }
   if (p.cover === "accesslens") {
     return '<div class="accesslens-cover"><div class="accesslens-brand-wrap"><img class="accesslens-brand" src="assets/accesslens/brand.webp" alt="AccessLens" width="190" height="64"></div><div class="accesslens-preview" aria-hidden="true"><img src="assets/accesslens/dashboard.webp" width="1040" height="640" alt=""></div></div>';
   }
@@ -704,7 +727,7 @@ function renderProjects(list){
   grid.innerHTML = '';
   list.forEach((p, i) => {
     const card = document.createElement('div');
-    card.className = p.cover === 'elsewhere' ? 'card elsewhere-card' : p.cover === 'accesslens' ? 'card accesslens-card' : 'card';
+    card.className = p.cover === 'elsewhere' ? 'card elsewhere-card' : p.cover === 'accesslens' ? 'card accesslens-card' : p.cover === 'uworld' ? 'card uworld-card' : 'card';
     card.innerHTML = `
         <div class="card-media" style="background:${mediaCSS(p)}">${projectMediaContent(p)}</div>      <div class="card-body">
         <h3>${p.title}</h3>
