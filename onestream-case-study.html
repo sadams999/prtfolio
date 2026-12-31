@@ -1,159 +1,183 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OneStream translation pages in Sanity: a web development internship case study about localization, brand consistency, structured FAQ content, and video resource templates.">
 <title>OneStream: Translation Pages in Sanity | Soncera Adams</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-:root{
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#F3EEE6;--card:#FFFFFF;--ink:#191816;--muted:#65605A;--line:#E4DDD0;--purple:#5B4BC4;--tag:#EFE9DD;--note:#FBF7EE;
-  --head:"Poppins","Helvetica Neue",Arial,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1815;--card:#242119;--ink:#F3EEE6;--muted:#B5AEA3;--line:#38332B;--purple:#9C90F0;--tag:#302C24;--note:#201D17}}
-:root[data-theme="dark"]{--bg:#1A1815;--card:#242119;--ink:#F3EEE6;--muted:#B5AEA3;--line:#38332B;--purple:#9C90F0;--tag:#302C24;--note:#201D17}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body)}
-main{max-width:1080px;margin:0 auto;padding:0 32px 140px}
-h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;line-height:1.05}
-h1 .dim{color:var(--muted);font-weight:700}
-h1 .pur{color:var(--purple)}
-h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;line-height:1.1}
-h3{font-size:1.25rem;font-weight:700;line-height:1.25;margin-bottom:8px}
-p{margin:0 0 14px;max-width:62ch}
-a{color:var(--purple)}
-.mono{font-family:var(--mono);font-weight:500}
-.label{font-family:var(--mono);font-weight:500;color:var(--purple);font-size:1rem;margin-bottom:8px}
-.back{display:inline-block;font-family:var(--mono);font-weight:500;color:var(--muted);text-decoration:none;margin-top:28px}
-.back:hover{color:var(--purple)}
-.hero{padding:40px 0 56px;border-bottom:1px solid var(--line)}
-.hero h1{margin-top:28px}
-.lede{font-size:1.2rem;color:var(--muted);margin-top:24px;max-width:56ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.tag{font-family:var(--mono);font-weight:500;font-size:.85rem;background:var(--tag);border:1px solid var(--line);border-radius:8px;padding:3px 12px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:36px 0 0}
-.facts div{background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:0 6px 24px rgba(60,40,10,.07)}
-.facts dt{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--purple)}
-.facts dd{margin:4px 0 0;font-weight:500}
-section{padding:80px 0 0}
-.head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:32px}
-.head p{color:var(--muted);margin:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.card{background:var(--card);border-radius:28px;padding:28px;box-shadow:0 8px 30px rgba(60,40,10,.08)}
-.card p{color:var(--muted);margin:0}
-.more{font-family:var(--mono);font-weight:500;color:var(--purple);margin-top:16px;display:block}
-.stack{display:grid;gap:24px}
-.dashed{border:2px dashed var(--line);border-radius:28px;padding:24px 28px;background:transparent;color:var(--muted)}
-.dashed .mono{color:var(--muted);display:block;margin-bottom:4px}
-.dashed b{color:var(--ink);font-weight:600}
-.swatches{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.sw{width:140px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(60,40,10,.07)}
-.sw i{display:block;height:64px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(45deg,var(--tag) 0 6px,transparent 6px 12px)}
-.sw span{display:block;padding:8px 12px;font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--muted)}
-.win{background:var(--card);border-radius:28px;box-shadow:0 8px 30px rgba(60,40,10,.08);overflow:hidden}
-.bar{display:flex;align-items:center;gap:8px;padding:14px 18px;background:var(--tag)}
-.bar s{width:12px;height:12px;border-radius:50%;background:#D9776B}
-.bar s:nth-child(2){background:#E0B85C}.bar s:nth-child(3){background:#7DB07A}
-.url{flex:1;min-width:0;margin-left:8px;background:var(--card);border-radius:8px;padding:5px 14px;font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shot{min-height:230px;margin:18px;border:2px dashed var(--line);border-radius:16px;display:flex;flex-direction:column;justify-content:center;padding:20px;color:var(--muted)}
-.shot b{color:var(--ink);font-weight:600}
-.vidph{aspect-ratio:16/9;margin:18px;border:2px dashed var(--line);border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:20px;color:var(--muted);text-align:center}
-.vidph svg{opacity:.45}
-.vidph b{color:var(--ink);font-weight:600}
-.vidph .fname{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.single{max-width:640px}
-.win .cap{padding:0 24px 22px}
-.cap h3{font-size:1.05rem;margin-bottom:2px}
-.cap p{color:var(--muted);font-size:.95rem;margin:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-ul.plain{margin:0 0 14px;padding-left:20px;max-width:62ch}
-ul.plain li{margin-bottom:8px}
-.dock{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:10px;border-radius:40px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(60,40,10,.12);z-index:5}
-.pill{font-family:var(--mono);font-weight:500;font-size:.9rem;color:var(--ink);text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;white-space:nowrap}
-.pill::before{content:"> ";color:var(--purple)}
-.pill:hover{border-color:var(--purple)}
-footer{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-weight:500;font-size:.85rem}
-:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
-@media (max-width:760px){.head,.two{grid-template-columns:1fr}main{padding:0 20px 150px}.dock{left:12px;right:12px;justify-content:center;flex-wrap:wrap;border-radius:28px}section{padding-top:64px}}
-</style>
-</head>
-<body>
-<main>
-<header class="hero">
-  <a class="back" href="https://sadams999.github.io/prtfolio/">&lt; back to portfolio</a>
-  <h1><span class="dim">OneStream:</span><br>Translation Pages <span class="pur">in Sanity</span></h1>
-  <p class="lede">Bringing OneStream's Spanish and French pages onto the new brand system, and adding FAQs so search engines and AI assistants can find direct answers in each language.</p>
-  <div class="tags"><span class="tag">sanity cms</span><span class="tag">localization</span><span class="tag">faqs</span><span class="tag">brand systems</span><span class="tag">video templates</span><span class="tag">llm discoverability</span></div>
-  <dl class="facts">
-    <div><dt>&gt; company</dt><dd>OneStream Software</dd></div>
-    <div><dt>&gt; role</dt><dd>Digital &amp; Demand Marketing Web Development Intern</dd></div>
-    <div><dt>&gt; languages</dt><dd>Spanish, French</dd></div>
-    <div><dt>&gt; program</dt><dd>Project Clarity (Sanity content release)</dd></div>
-  </dl>
+:root{--cream:#f3efe5;--white:#fff;--ink:#132c21;--muted:#4b5d53;--line:#d0ded4;--accent:#006e43;--accent-soft:#e2f4e9;--deep:#132c21;--screen-bg:#edf7ef;--brand-green:#00985b;--radius:18px;--mono:"JetBrains Mono",monospace;--shadow:0 10px 30px #132c2114}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.65 Inter,system-ui,sans-serif}
+main,footer{width:min(1100px,calc(100% - 3rem));margin-inline:auto}
+header{padding-block:2.8rem 2rem}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(2.9rem,6.5vw,5.35rem);font-weight:800;letter-spacing:-.065em}
+h2{font-size:clamp(1.75rem,4vw,2.65rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+p{margin-top:.8rem;max-width:74ch}
+a{color:var(--accent);text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.eyebrow,.back,dt,.meta-label,.section-nav a,figcaption{font-family:var(--mono);font-size:.79rem}
+.eyebrow,.meta-label{color:var(--accent);font-weight:600;letter-spacing:.015em}
+.back{font-weight:600}
+.skip{position:absolute;top:-70px;left:10px;background:white;padding:.5rem;z-index:10}
+.skip:focus{top:10px}
+.hero{margin-top:1.25rem;background:linear-gradient(125deg,#edf7ef 0%,#e2f4e9 60%,#c5ecd2 100%);border:1px solid #c3e0ce;border-radius:24px;padding:clamp(1.4rem,4.4vw,2.8rem);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(1.4rem,3.5vw,2.8rem);overflow:hidden}
+.hero-copy .eyebrow{margin-top:0;margin-bottom:.75rem}
+.hero-copy .intro{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.48;color:#253f30}
+.hero-copy .sub{font-size:.92rem;color:#4b5d53}
+.prototype-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:1.3rem;padding:.76rem 1.12rem;min-height:44px;border-radius:10px;background:var(--accent);color:white;font-size:.92rem;text-decoration:none;font-weight:700}
+.prototype-cta:hover{background:var(--deep);text-decoration:underline}
+.hero-visual{min-width:0}
+.hero-visual .screen-link{box-shadow:0 16px 38px #132c212b;border:1px solid #b9d5c3;border-radius:12px;padding:5px;background:var(--deep)}
+.screen-link{display:block;border-radius:10px;overflow:hidden;min-width:0}
+.screen-link img{display:block;width:100%;height:auto;background:var(--screen-bg);border:1px solid #d0ded4;border-radius:9px}
+.screen-link:hover img{opacity:.94}
+.hero-visual .screen-link img{border:0;border-radius:7px}
+.hero-visual figcaption{color:#4b5d53;margin-top:.7rem;font-size:.74rem;line-height:1.45}
+.meta{margin:1.8rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;padding:1.2rem 0}
+.meta div{border-left:2px solid #00985b;padding-left:1rem}
+dt{color:var(--accent);font-weight:600}
+dd{margin:.35rem 0 0;font-size:.93rem;line-height:1.5}
+.section-nav{position:sticky;top:0;background:rgba(243,239,229,.98);border-block:1px solid var(--line);display:flex;gap:.55rem 1.2rem;overflow-x:auto;white-space:nowrap;padding:.9rem .25rem;z-index:2;scrollbar-width:thin}
+.section-nav a{font-weight:600;text-decoration:none;flex-shrink:0;padding:.2rem .1rem}
+.section-nav a:hover{text-decoration:underline}
+section{padding-block:clamp(2.5rem,5vw,4rem);border-bottom:1px solid var(--line);scroll-margin-top:4.5rem}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start;margin-bottom:1.5rem}
+.section-head p{margin:0;color:var(--muted)}
+.section-head .eyebrow{margin-bottom:.45rem;color:var(--accent)}
+.section-head h2{max-width:25ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:1.35rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+.card p{font-size:.94rem;color:var(--muted)}
+.card .meta-label{display:block;margin:0 0 .5rem}
+.callout{padding:1.4rem 1.65rem;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 15px 15px 0;margin-top:1.5rem}
+.callout .meta-label{display:block;margin-bottom:.35rem}
+.callout p{margin:0;font-size:1.16rem;font-weight:600;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.stat{padding:1.35rem 1.35rem 1.5rem;background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.stat strong{font-size:clamp(2rem,4.2vw,3.25rem);color:var(--accent);letter-spacing:-.06em;line-height:1;display:block;margin-bottom:.6rem}
+.stat span{font-size:.87rem;color:var(--muted)}
+.note{color:var(--muted);font-size:.84rem;line-height:1.55}
+.protocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.protocol li{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;font-size:.86rem;line-height:1.45}
+.protocol li::before{content:"•";color:var(--accent);font-weight:700;margin-right:.55rem}
+.evidence{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.2rem;align-items:start;margin-top:1.7rem}
+.bars{background:white;padding:1.35rem;border:1px solid var(--line);border-radius:var(--radius)}
+.bars h3{margin-bottom:1rem}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:.35rem .7rem;margin:1.1rem 0;font-size:.87rem;line-height:1.45}
+.bar-row strong{font-variant-numeric:tabular-nums}
+.bar-track{grid-column:1/-1;border-radius:8px;background:var(--accent-soft);height:10px;overflow:hidden}
+.bar-track span{display:block;width:var(--value);height:100%;background:var(--accent);border-radius:8px}
+.bars .note{margin-top:1rem}
+.use-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.35rem}
+.use-cases .card{border-top:3px solid var(--accent)}
+.use-cases .need{font-size:.9rem;margin-top:.95rem;border-top:1px solid var(--line);padding-top:.8rem;color:var(--ink)}
+.impact{background:white;border-radius:var(--radius);border:1px solid var(--line);margin-top:1.5rem;overflow:hidden}
+.impact article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;padding:1.25rem;border-bottom:1px solid var(--line)}
+.impact article:last-child{border:0}
+.impact .meta-label{margin-bottom:.35rem;display:block;font-size:.73rem}
+.impact p{font-size:.9rem;margin:.4rem 0 0;color:var(--muted)}
+.flow{list-style:none;padding:0;margin:1.4rem 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.flow li{background:var(--accent-soft);color:#154d30;position:relative;font-size:.88rem;font-weight:600;min-height:78px;padding:.9rem .65rem;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-.6rem;top:50%;transform:translateY(-50%);color:var(--accent);z-index:1}
+.screen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.screen{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(.75rem,2vw,1.1rem);min-width:0}
+.screen figcaption{color:var(--muted);line-height:1.5;margin-top:.8rem}
+.screen figcaption strong{font:700 1rem/1.45 Inter,system-ui,sans-serif;color:var(--ink);display:block;margin-bottom:.28rem}
+.screen.full{margin-top:1.3rem}
+.screen.full .screen-link{max-width:920px;margin:auto}
+.feature-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.5rem;align-items:center;padding:1.25rem;background:white;border:1px solid var(--line);border-radius:var(--radius);margin-top:1.35rem}
+.feature-row .feature-copy{padding:.35rem .2rem}
+.feature-row .feature-copy h3{font-size:1.35rem;margin:.35rem 0 .5rem}
+.feature-row .feature-copy p{font-size:.94rem;color:var(--muted)}
+.feature-row .feature-copy .meta-label{margin:0;color:var(--accent)}
+.feature-row figcaption{margin-top:.65rem;color:var(--muted);font-size:.73rem}
+.feature-row figure{min-width:0}
+.checklist{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:.7rem}
+.checklist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:white}
+.checklist strong{font-size:.94rem}
+.checklist p{margin:0;font-size:.92rem;color:var(--muted)}
+.reflect ul{padding-left:1.25rem;margin:1rem 0 0}
+.reflect li{margin:.65rem 0}
+.source-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.65rem}
+.source-list li{padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px;background:white;overflow-wrap:anywhere;font-size:.9rem;color:var(--muted)}
+.source-list a{font-weight:600}
+footer{padding:2rem 0 3rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+@media(max-width:850px){.hero,.section-head,.evidence,.feature-row{grid-template-columns:1fr}.hero-visual{max-width:760px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{gap:.8rem}.feature-row{gap:.8rem}.hero h1{font-size:clamp(2.7rem,8vw,5rem)}.impact article{gap:.8rem}}
+@media(max-width:570px){main,footer{width:calc(100% - 2rem)}header{padding-block:1.8rem 1rem}.hero{padding:1.25rem;border-radius:18px}.meta{gap:1rem}.meta div{padding-left:.65rem}.meta dd{font-size:.85rem}.grid,.grid.two,.use-cases,.screen-grid,.impact article,.checklist li,.protocol{grid-template-columns:1fr}.stats{gap:.55rem}.stat{padding:.8rem .65rem}.stat strong{font-size:1.9rem}.stat span{font-size:.73rem}.flow{grid-template-columns:1fr;gap:.65rem}.flow li{min-height:48px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-.69rem;right:50%;transform:translateX(50%)}.section-nav a{font-size:.76rem}.callout{padding:1.1rem}.callout p{font-size:1.03rem}.feature-row{padding:1rem}.checklist li{gap:.35rem}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.section-nav,.back,.skip{display:none}main,footer{width:100%}.hero,.card,.screen,.feature-row{break-inside:avoid}section{padding-block:1.5rem}a{color:var(--ink)}}
+
+.hero h1{font-size:clamp(2.65rem,5.25vw,4.55rem);letter-spacing:-.055em}
+.hero h1 .project-subtitle{display:block;margin-top:.55rem;font-size:clamp(1.5rem,3.1vw,2.3rem);line-height:1.16;letter-spacing:-.035em;color:var(--accent)}
+.hero{border-top:4px solid var(--brand-green)}
+.hero-visual .screen-link img{aspect-ratio:1333/826}
+.topic-tags{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:1.1rem 0 0}
+.topic-tags li{display:inline-block;font-family:var(--mono);font-size:.73rem;color:var(--muted);background:#fff;border:1px solid var(--line);padding:.25rem .55rem;border-radius:6px}
+.media-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;overflow:hidden}
+.media-card video{width:100%;display:block;aspect-ratio:16/9;height:auto;object-fit:contain;background:#132c21;border:1px solid var(--line);border-radius:10px}
+.media-card figcaption{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:var(--muted)}
+.media-card figcaption strong{font:700 1rem/1.45 Inter,system-ui,sans-serif;color:var(--ink);display:block;margin-bottom:.28rem}
+.media-card .video-file{font-size:.75rem;margin-top:.35rem;display:inline-block}
+.media-card.wide{max-width:850px;margin:1.4rem auto 0}
+.media-note{color:var(--muted);font-size:.84rem;margin-top:1rem}
+.design-item{margin-top:1.25rem}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem;align-items:start}
+.media-card .media-label{display:inline-block;color:var(--accent);font:600 .78rem var(--mono);margin:0 0 .7rem}
+.stage-pair{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:1.35rem;align-items:start;margin-top:1.35rem}
+.stage-pair>div{padding:1rem 0}
+.stage-pair .media-card{margin:0}
+.stage-pair p{font-size:.94rem;color:var(--muted)}
+.stage-pair h3{font-size:1.35rem}
+.reflection-copy{max-width:78ch}
+.reflection-copy p{max-width:100%}
+@media(max-width:850px){.stage-pair{grid-template-columns:1fr;gap:.85rem}.stage-pair>div{padding:0}.hero h1{font-size:clamp(2.65rem,8vw,4.55rem)}}
+@media(max-width:570px){.comparison{grid-template-columns:1fr}.media-card{padding:.8rem}}
+</style></head><body>
+<a class="skip" href="#study">Skip to case study</a>
+<main id="study">
+<header><a class="back" href="index.html#websites">&lt; back to portfolio</a>
+<div class="hero">
+<div class="hero-copy"><p class="eyebrow">OneStream Software · Summer 2026 internship</p><h1>OneStream<span class="project-subtitle">Translation pages in Sanity</span></h1>
+<p class="intro">Bringing Spanish and French pages onto a consistent brand system.</p>
+<p class="sub">I worked within Sanity to update localized page templates, add structured FAQ content, and strengthen the context surrounding video resources for readers, search engines, and AI-assisted discovery.</p>
+<a class="prototype-cta" href="https://www.onestream.com/fr/solutions/workforce-planning/" target="_blank" rel="noopener noreferrer">View the live French page ↗</a>
+</div>
+<figure class="hero-visual"><a class="screen-link" href="https://www.onestream.com/fr/solutions/workforce-planning/" target="_blank" rel="noopener noreferrer" aria-label="Open the public OneStream French workforce planning page"><img src="assets/onestream/french-page.webp" width="1333" height="826" alt="OneStream's public French workforce planning page with a green hero, French headline and descriptive content, navigation, and a product image" decoding="async"></a><figcaption>Current public French workforce planning page · Live example of the localized experience. See the historical before/after walkthroughs below.</figcaption></figure>
+</div>
+<dl class="meta">
+<div><dt>My role</dt><dd>Digital &amp; Demand Marketing Web Development Intern</dd></div>
+<div><dt>Company</dt><dd>OneStream Software</dd></div>
+<div><dt>Languages</dt><dd>Spanish and French</dd></div>
+<div><dt>Program</dt><dd>Project Clarity · Sanity content release</dd></div>
+</dl>
+<ul class="topic-tags" aria-label="Project skills"><li>sanity cms</li><li>localization</li><li>faqs</li><li>brand systems</li><li>video templates</li><li>llm discoverability</li></ul>
 </header>
-
-<section id="problem">
-  <div class="head"><div><div class="label">&gt; the problem</div><h2>Behind the English site</h2></div>
-  <p>Localized pages are easy to leave behind. Here they were also missing the structured answers people now expect AI assistants to cite.</p></div>
-  <div class="card"><p>The Spanish and French pages used an older header and footer style, applied color and typography inconsistently against the brand guidelines, and had little question-and-answer content. Project Clarity, the Sanity content release, was the chance to fix all of it at once.</p></div>
-</section>
-
-<section id="shipped">
-  <div class="head"><div><div class="label">&gt; what i shipped</div><h2>Three updates, two languages</h2></div>
-  <p>Every change was made inside Sanity's content structure so the pages stay accurate and in sync with the English site.</p></div>
-  <div class="cards">
-    <div class="card"><h3>FAQs in Spanish and French</h3><p>Question-and-answer sections written so each answer stands on its own and can be found, and cited, by search and LLMs.</p></div>
-    <div class="card"><h3>Headers and footers</h3><p>Updated to the Project Clarity style so navigation matches the rest of the site.</p></div>
-    <div class="card"><h3>Brand alignment</h3><p>Color usage and typography updated to follow the brand guidelines across the translated pages.</p></div>
-    <div class="card"><h3>Video resource pages</h3><p>Moved video resource pages to a new, updated template with more surrounding context and an added transcript for each video, for better LLM discoverability.</p></div>
-  </div>
-</section>
-
-<section id="approach">
-  <div class="head"><div><div class="label">&gt; approach</div><h2>How I worked</h2></div>
-  <p>Three decisions shaped the work: how to write the FAQs, how to apply the brand, and how to build it in Sanity.</p></div>
-  <div class="stack">
-    <div class="card"><h3>FAQs built for people and LLMs</h3>
-      <p>Each answer leads with the direct answer, uses the wording someone would type into a search box or assistant, and covers one topic per question. That makes it quick to scan and easy for a model to quote accurately.</p></div>
-    <div class="win"><div class="bar"><s></s><s></s><s></s><div class="url">clip: faq-section-walkthrough.mp4</div></div><video controls style="width:100%;aspect-ratio:16/9;display:block" src="faq-section-walkthrough.mp4"></video></div>
-    <div class="card"><h3>Brand color and typography</h3>
-      <p>I applied the guidelines to the localized templates so a Spanish or French visitor sees the same brand as an English one. Both languages run longer than English, so headings, buttons and navigation needed room to grow.</p>
-      <div class="swatches" aria-label="Palette placeholders"><div class="sw"><i style="background:#636FF6"></i><span>primary [#636FF6]</span></div><div class="sw"><i style="background:#BFC4FA"></i><span>secondary [#BFC4FA]</span></div><div class="sw"><i style="background:#000000"></i><span>text [#000000]</span></div><div class="sw"><i style="background:#FFFFFF"></i><span>background [#FFFFFF]</span></div></div></div>
-    <div class="card"><h3>Working within Sanity</h3>
-      <p>Because the pages live in Sanity, I worked within its content structure so the updates are maintainable content, not one-off page edits.</p></div>
-  </div>
-</section>
-
-<section id="before-after">
-  <div class="head"><div><div class="label">&gt; before / after</div><h2>The pages, side by side</h2></div>
-  <p>Replace each placeholder with a video clip. Check with OneStream before publishing, and blur anything unreleased.</p></div>
-  <div class="two">
-    <div class="win"><div class="bar"><s></s><s></s><s></s><div class="url">onestream.com/fr/solutions/workforce-planning/</div></div><video controls style="width:100%;aspect-ratio:16/9;display:block" src="fr-before.mp4"></video><div class="cap"><h3>Before</h3><p>French page, previous style.</p></div></div>
-    <div class="win"><div class="bar"><s></s><s></s><s></s><div class="url">onestream.com/fr/solutions/workforce-planning/</div></div><video controls style="width:100%;aspect-ratio:16/9;display:block" src="fr-after.mp4"></video><div class="cap"><h3>After</h3><p>French page, Project Clarity style with FAQs.</p></div></div>
-  </div>
-</section>
-
-<section id="videos">
-  <div class="head"><div><div class="label">&gt; video resource pages</div><h2>A new template, built for context</h2></div>
-  <p>I moved the video resource pages onto a new template with more surrounding context on each page and an added transcript for every video, so both readers and LLMs can find and cite the content.</p></div>
-  <div class="win"><div class="bar"><s></s><s></s><s></s><div class="url">clip: video-template-before-after.mp4</div></div><video controls style="width:100%;aspect-ratio:16/9;display:block" src="video-template-before-after.mp4"></video><div class="cap"><h3>Before / after</h3><p>Old video resource page next to the new template, with the added context and transcript.</p></div></div>
-</section>
-
-<section id="next">
-  <div class="head"><div><div class="label">&gt; reflection</div><h2>What I'd do next</h2></div><p></p></div>
-  <div class="card"><p>This study taught me that writing for LLM retrieval requires more intentional structure and clarity than writing for a traditional webpage. Information needs to be specific, concise, and organized around the questions users are likely to ask, so that an LLM can accurately retrieve and communicate the right information.
-One of the biggest challenges was localizing the content while still maintaining the brand system. I had to balance clear, natural language with the brand’s existing visual language, including its typography, colors, spacing, and overall tone. It was especially important to make the localized content feel like it belonged within the existing system rather than simply being translated text placed into the interface.
-For the next phase, I would expand the study to include additional languages and higher-traffic pages, particularly pages where users are likely to rely on search or AI-assisted retrieval. I would also test additional language variations to see how differences in sentence structure, terminology, and length affect both the UI and LLM retrieval experience.</p></div>
-</section>
-
-<footer>&gt; draft. dashed boxes are placeholders to replace before publishing.</footer>
-</main>
-<nav class="dock" aria-label="Sections">
-  <a class="pill" href="#shipped">shipped</a><a class="pill" href="#approach">approach</a><a class="pill" href="#before-after">before/after</a><a class="pill" href="#videos">videos</a>
-</nav>
-</body>
-</html>
+<nav class="section-nav" aria-label="Case study sections"><a href="#problem">overview</a><a href="#shipped">solution</a><a href="#approach">approach</a><a href="#before-after">before / after</a><a href="#videos">video resources</a><a href="#next">reflection</a></nav>
+<section id="problem"><div class="section-head"><div><p class="eyebrow">&gt; problem &amp; objective</p><h2>How could translated pages keep pace with the English site?</h2></div><p>Localized pages are easy to leave behind when a website changes. The Spanish and French pages used older header and footer styling, inconsistent color and typography, and limited question-and-answer content.</p></div>
+<div class="callout"><span class="meta-label">Design question</span><p>How might we bring localized pages into alignment with the updated brand system while making answers easier to find and understand in each language?</p></div>
+<div class="grid"><article class="card"><h3>Brand consistency</h3><p>Align the translated templates with the current navigation, typography, and color guidelines.</p></article><article class="card"><h3>Content accessibility</h3><p>Make questions and answers concise, scannable, and understandable in the reader’s language.</p></article><article class="card"><h3>Maintainability</h3><p>Work within Sanity’s existing content structure, keeping localized pages easier to update alongside English content.</p></article></div>
+<p class="note">Project Clarity, the Sanity content release, created an opportunity to address these issues together.</p></section>
+<section id="shipped"><div class="section-head"><div><p class="eyebrow">&gt; solution &amp; implementation</p><h2>What did I ship?</h2></div><p>Four updates across Spanish and French pages, implemented within Sanity's existing content structure to support accuracy and consistency with the English site.</p></div>
+<div class="grid two"><article class="card"><span class="meta-label">01 · content structure</span><h3>FAQs in Spanish and French</h3><p>Added question-and-answer sections with self-contained answers intended to support scanning, search, and AI-assisted retrieval.</p></article><article class="card"><span class="meta-label">02 · navigation</span><h3>Headers and footers</h3><p>Updated localized headers and footers to the Project Clarity style so navigation aligns with the rest of the site.</p></article><article class="card"><span class="meta-label">03 · visual consistency</span><h3>Brand alignment</h3><p>Updated typography and color usage to follow the brand guidelines across translated pages.</p></article><article class="card"><span class="meta-label">04 · content templates</span><h3>Video resource pages</h3><p>Moved video resource content to an updated template with additional surrounding context and transcripts for the videos.</p></article></div></section>
+<section id="approach"><div class="section-head"><div><p class="eyebrow">&gt; design &amp; development approach</p><h2>How did I balance readability, branding, and CMS structure?</h2></div><p>The work required decisions about the information hierarchy, language variations, and how each update should fit within an existing content system.</p></div>
+<div class="stage-pair"><div><p class="meta-label">01 · structured content</p><h3>FAQs built for people and discoverability</h3><p>Each answer leads with the direct response, uses wording that reflects questions someone might search for, and covers one topic at a time. This makes content easier to scan and aims to support accurate retrieval by search engines and language models.</p></div>
+<figure class="media-card "><video controls playsinline preload="metadata" aria-label="FAQ section walkthrough" src="faq-section-walkthrough.mp4">Your browser does not support video playback. <a href="faq-section-walkthrough.mp4">Open the video file.</a></video><figcaption><strong>FAQ section walkthrough</strong>See the localized FAQ content in context.<br><a class="video-file" href="faq-section-walkthrough.mp4" target="_blank" rel="noopener">Open video ↗</a></figcaption></figure></div>
+<div class="grid two"><article class="card"><span class="meta-label">02 · responsive localization</span><h3>Brand color and typography</h3><p>I applied the guidelines to localized templates so Spanish and French visitors encounter the same visual identity as English visitors. Because translated labels and headings can be longer, navigation, buttons, and layout spacing needed room to accommodate the text.</p></article><article class="card"><span class="meta-label">03 · content management</span><h3>Working within Sanity</h3><p>I used the existing content structure instead of treating every page as a one-off edit. This supports reusable templates and ongoing content maintenance.</p></article></div></section>
+<section id="before-after"><div class="section-head"><div><p class="eyebrow">&gt; visual evidence</p><h2>What changed on the translated pages?</h2></div><p>The historical French page walkthroughs illustrate the transition from the earlier style to the Project Clarity release. Compare the navigation, visual hierarchy, and FAQ treatment.</p></div>
+<div class="comparison"><figure class="media-card "><span class="media-label">prior version</span><video controls playsinline preload="metadata" aria-label="Before · French page" src="fr-before.mp4">Your browser does not support video playback. <a href="fr-before.mp4">Open the video file.</a></video><figcaption><strong>Before · French page</strong>Previous localized page style.<br><a class="video-file" href="fr-before.mp4" target="_blank" rel="noopener">Open video ↗</a></figcaption></figure><figure class="media-card "><span class="media-label">updated version</span><video controls playsinline preload="metadata" aria-label="After · French page" src="fr-after.mp4">Your browser does not support video playback. <a href="fr-after.mp4">Open the video file.</a></video><figcaption><strong>After · French page</strong>Updated Project Clarity styling with FAQs.<br><a class="video-file" href="fr-after.mp4" target="_blank" rel="noopener">Open video ↗</a></figcaption></figure></div>
+<p class="media-note">These are the existing recorded walkthroughs, not a controlled usability or search-performance comparison. The live page may have changed since the internship.</p></section>
+<section id="videos"><div class="section-head"><div><p class="eyebrow">&gt; video resource pages</p><h2>How did the updated template support discovery?</h2></div><p>I moved video resource pages to a revised template, adding more context around each video and a transcript. This gives readers and retrieval systems text to use alongside the video itself.</p></div>
+<div class="grid two"><article class="card"><h3>Before</h3><p>The earlier resource page offered less surrounding content to establish the subject and context of a video.</p></article><article class="card"><h3>After</h3><p>The revised template adds written context and a transcript, giving visitors alternative ways to understand the resource and helping search systems interpret its subject.</p></article></div>
+<figure class="media-card wide"><video controls playsinline preload="metadata" aria-label="Video resource template · before / after" src="video-template-before-after.mp4">Your browser does not support video playback. <a href="video-template-before-after.mp4">Open the video file.</a></video><figcaption><strong>Video resource template · before / after</strong>Comparison of the earlier video resource page and the updated template, including the added context and transcript.<br><a class="video-file" href="video-template-before-after.mp4" target="_blank" rel="noopener">Open video ↗</a></figcaption></figure>
+<p class="media-note">The changes were intended to improve discoverability. This case study does not claim measured search-ranking, AI-citation, or conversion improvements.</p></section>
+<section id="next"><div class="section-head"><div><p class="eyebrow">&gt; reflection &amp; next steps</p><h2>What did I learn about localization and content design?</h2></div><p>This project showed me that web development, interface consistency, and content strategy are closely connected when a site needs to support multiple languages.</p></div>
+<div class="reflection-copy"><p>Writing for LLM retrieval requires more intentional structure and clarity than writing a traditional webpage. Information needs to be specific, concise, and organized around the questions users are likely to ask, with the goal of helping retrieval systems communicate accurate information.</p><p>One of the biggest challenges was localizing the content while maintaining the existing visual language, including typography, colors, spacing, and tone. I wanted the localized content to feel like it belonged within the system, rather than translated text placed into an interface.</p></div>
+<div class="reflect"><ul><li><strong>Expand to additional languages and higher-traffic pages:</strong> prioritize pages where visitors are likely to depend on search or AI-assisted retrieval.</li><li><strong>Test variations in phrasing and content length:</strong> explore how language structure, terminology, and text expansion affect both the UI and retrieval experience.</li><li><strong>Evaluate the impact:</strong> validate discoverability and localized usability using appropriate evidence before attributing outcomes to the release.</li></ul></div></section>
+</main><footer><span>© Soncera Adams · OneStream Software · Digital &amp; Demand Marketing</span><a href="index.html#websites">&lt; back to websites</a></footer>
+</body></html>
