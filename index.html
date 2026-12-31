@@ -512,6 +512,16 @@
   .uworld-preview img{display:block;position:absolute;width:112%;max-width:330px;height:auto;left:2%;top:50%;transform:translateY(-50%) rotate(-5deg);border:2px solid #b1cce0;border-radius:7px;box-shadow:0 8px 22px #162b4040}
   .modal-media .uworld-brand-wrap{padding-left:24px}
   .modal-media .uworld-preview img{width:95%}
+  /* GAFutures — audit screenshot and crisp live text; shared project card styles. */
+  .gafutures-card .card-media,.modal-media:has(.gafutures-cover){padding:0;overflow:hidden}
+  .gafutures-cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;width:100%;height:100%;background:linear-gradient(120deg,#f2f7fa 0%,#f2f7fa 43%,#cee2f0 100%);overflow:hidden;letter-spacing:normal}
+  .gafutures-brand-wrap{padding:12px 0 12px 16px;z-index:2;color:#225d84;text-align:left}
+  .gafutures-brand{display:block;font-family:'Inter',system-ui,sans-serif;font-weight:750;font-size:clamp(21px,2.45vw,29px);line-height:1.1;letter-spacing:-.045em;white-space:nowrap}
+  .gafutures-sub{display:block;font-size:clamp(10px,1.2vw,12px);line-height:1.4;letter-spacing:0;margin-top:6px;color:#334c60}
+  .gafutures-preview{position:relative;height:100%;min-width:0}
+  .gafutures-preview img{display:block;position:absolute;width:121%;max-width:355px;height:auto;left:3%;top:50%;transform:translateY(-50%) rotate(-5deg);border:2px solid #aecfe2;border-radius:7px;box-shadow:0 8px 22px #162b4040}
+  .modal-media .gafutures-brand-wrap{padding-left:24px}
+  .modal-media .gafutures-preview img{width:95%}
   /* Case-study controls */
   .card-details-button{
     align-self:flex-start; border:0; padding:0; background:transparent;
@@ -636,6 +646,17 @@ const projects = [ { title: "AccessLens", category: "web design", tags: ["access
     directStudy: true
   },
   {
+    title: "GAFutures Accessibility Audit",
+    category: "ux research",
+    tags: ["accessibility", "ux research", "wcag"],
+    gradient: ["#F2F7FA", "#CEE2F0"],
+    cover: "gafutures",
+    desc: "A manual accessibility audit of three GAFutures financial aid pages, documenting barriers to equitable access.",
+    link: "",
+    study: "gafutures-audit-case-study.html",
+    directStudy: true
+  },
+  {
     title: "Notion Theme Generator",
     category: "web design",
     tags: ["notion", "widget", "javascript"],
@@ -711,6 +732,10 @@ function mediaCSS(p){
 }
 
 function projectMediaContent(p){
+  if (p.cover === "gafutures") {
+    return '<div class="gafutures-cover" aria-hidden="true"><div class="gafutures-brand-wrap"><span class="gafutures-brand">GAFutures</span><span class="gafutures-sub">Accessibility audit</span></div><div class="gafutures-preview"><img src="assets/gafutures-audit/federal-directory.webp" width="1578" height="950" alt=""></div></div>';
+  }
+
   if (p.cover === "uworld") {
     return '<div class="uworld-cover"><div class="uworld-brand-wrap"><span class="uworld-brand" aria-hidden="true">UWorld</span></div><div class="uworld-preview" aria-hidden="true"><img src="assets/uworld/dashboard.webp" width="1363" height="900" alt=""></div></div>';
   }
@@ -727,7 +752,7 @@ function renderProjects(list){
   grid.innerHTML = '';
   list.forEach((p, i) => {
     const card = document.createElement('div');
-    card.className = p.cover === 'elsewhere' ? 'card elsewhere-card' : p.cover === 'accesslens' ? 'card accesslens-card' : p.cover === 'uworld' ? 'card uworld-card' : 'card';
+    card.className = p.cover === 'elsewhere' ? 'card elsewhere-card' : p.cover === 'accesslens' ? 'card accesslens-card' : p.cover === 'uworld' ? 'card uworld-card' : p.cover === 'gafutures' ? 'card gafutures-card' : 'card';
     card.innerHTML = `
         <div class="card-media" style="background:${mediaCSS(p)}">${projectMediaContent(p)}</div>      <div class="card-body">
         <h3>${p.title}</h3>
@@ -837,4 +862,5 @@ fetch('resume.pdf', { method:'HEAD' }).then(res => {
 
 </body>
 </html>
+
 

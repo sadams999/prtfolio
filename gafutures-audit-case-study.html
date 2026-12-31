@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An individual accessibility audit of GAFutures financial aid pages, documenting access barriers, strengths, and prioritized recommendations.">
+<title>GAFutures Accessibility Audit | Soncera Adams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3efe5;--white:#fff;--ink:#142638;--muted:#475766;--line:#d5e0e7;--accent:#225d84;--accent-soft:#e3eef5;--deep:#142638;--lavender:#f2f7fa;--mid-purple:#3977a1;--radius:18px;--mono:"JetBrains Mono",monospace;--shadow:0 10px 30px #14263814}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.65 Inter,system-ui,sans-serif}
+main,footer{width:min(1100px,calc(100% - 3rem));margin-inline:auto}
+header{padding-block:2.8rem 2rem}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(2.9rem,6.5vw,5.35rem);font-weight:800;letter-spacing:-.065em}
+h2{font-size:clamp(1.75rem,4vw,2.65rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+p{margin-top:.8rem;max-width:74ch}
+a{color:var(--accent);text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.eyebrow,.back,dt,.meta-label,.section-nav a,figcaption{font-family:var(--mono);font-size:.79rem}
+.eyebrow,.meta-label{color:var(--accent);font-weight:600;letter-spacing:.015em}
+.back{font-weight:600}
+.skip{position:absolute;top:-70px;left:10px;background:white;padding:.5rem;z-index:10}
+.skip:focus{top:10px}
+.hero{margin-top:1.25rem;background:linear-gradient(125deg,#f2f7fa 0%,#e3eef5 60%,#cee2f0 100%);border:1px solid #d1e2eb;border-radius:24px;padding:clamp(1.4rem,4.4vw,2.8rem);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(1.4rem,3.5vw,2.8rem);overflow:hidden}
+.hero-copy .eyebrow{margin-top:0;margin-bottom:.75rem}
+.hero-copy .intro{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.48;color:#233b50}
+.hero-copy .sub{font-size:.92rem;color:#415669}
+.prototype-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:1.3rem;padding:.76rem 1.12rem;min-height:44px;border-radius:10px;background:var(--accent);color:white;font-size:.92rem;text-decoration:none;font-weight:700}
+.prototype-cta:hover{background:var(--deep);text-decoration:underline}
+.hero-visual{min-width:0}
+.hero-visual .screen-link{box-shadow:0 16px 38px #1426382b;border:1px solid #b5d0e1;border-radius:12px;padding:5px;background:var(--deep)}
+.screen-link{display:block;border-radius:10px;overflow:hidden;min-width:0}
+.screen-link img{display:block;width:100%;height:auto;background:var(--lavender);border:1px solid #d5e2ea;border-radius:9px}
+.screen-link:hover img{opacity:.94}
+.hero-visual .screen-link img{border:0;border-radius:7px}
+.hero-visual figcaption{color:#385267;margin-top:.7rem;font-size:.74rem;line-height:1.45}
+.meta{margin:1.8rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;padding:1.2rem 0}
+.meta div{border-left:2px solid #6b9dbd;padding-left:1rem}
+dt{color:var(--accent);font-weight:600}
+dd{margin:.35rem 0 0;font-size:.93rem;line-height:1.5}
+.section-nav{position:sticky;top:0;background:rgba(243,239,229,.98);border-block:1px solid var(--line);display:flex;gap:.55rem 1.2rem;overflow-x:auto;white-space:nowrap;padding:.9rem .25rem;z-index:2;scrollbar-width:thin}
+.section-nav a{font-weight:600;text-decoration:none;flex-shrink:0;padding:.2rem .1rem}
+.section-nav a:hover{text-decoration:underline}
+section{padding-block:clamp(2.5rem,5vw,4rem);border-bottom:1px solid var(--line);scroll-margin-top:4.5rem}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start;margin-bottom:1.5rem}
+.section-head p{margin:0;color:var(--muted)}
+.section-head .eyebrow{margin-bottom:.45rem;color:var(--accent)}
+.section-head h2{max-width:25ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:1.35rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+.card p{font-size:.94rem;color:var(--muted)}
+.card .meta-label{display:block;margin:0 0 .5rem}
+.callout{padding:1.4rem 1.65rem;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 15px 15px 0;margin-top:1.5rem}
+.callout .meta-label{display:block;margin-bottom:.35rem}
+.callout p{margin:0;font-size:1.16rem;font-weight:600;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.stat{padding:1.35rem 1.35rem 1.5rem;background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.stat strong{font-size:clamp(2rem,4.2vw,3.25rem);color:var(--accent);letter-spacing:-.06em;line-height:1;display:block;margin-bottom:.6rem}
+.stat span{font-size:.87rem;color:var(--muted)}
+.note{color:var(--muted);font-size:.84rem;line-height:1.55}
+.protocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.protocol li{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;font-size:.86rem;line-height:1.45}
+.protocol li::before{content:"•";color:var(--accent);font-weight:700;margin-right:.55rem}
+.evidence{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.2rem;align-items:start;margin-top:1.7rem}
+.bars{background:white;padding:1.35rem;border:1px solid var(--line);border-radius:var(--radius)}
+.bars h3{margin-bottom:1rem}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:.35rem .7rem;margin:1.1rem 0;font-size:.87rem;line-height:1.45}
+.bar-row strong{font-variant-numeric:tabular-nums}
+.bar-track{grid-column:1/-1;border-radius:8px;background:var(--accent-soft);height:10px;overflow:hidden}
+.bar-track span{display:block;width:var(--value);height:100%;background:var(--accent);border-radius:8px}
+.bars .note{margin-top:1rem}
+.use-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.35rem}
+.use-cases .card{border-top:3px solid var(--accent)}
+.use-cases .need{font-size:.9rem;margin-top:.95rem;border-top:1px solid var(--line);padding-top:.8rem;color:var(--ink)}
+.impact{background:white;border-radius:var(--radius);border:1px solid var(--line);margin-top:1.5rem;overflow:hidden}
+.impact article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;padding:1.25rem;border-bottom:1px solid var(--line)}
+.impact article:last-child{border:0}
+.impact .meta-label{margin-bottom:.35rem;display:block;font-size:.73rem}
+.impact p{font-size:.9rem;margin:.4rem 0 0;color:var(--muted)}
+.flow{list-style:none;padding:0;margin:1.4rem 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.flow li{background:var(--accent-soft);color:#1b486a;position:relative;font-size:.88rem;font-weight:600;min-height:78px;padding:.9rem .65rem;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-.6rem;top:50%;transform:translateY(-50%);color:var(--accent);z-index:1}
+.screen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.screen{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(.75rem,2vw,1.1rem);min-width:0}
+.screen figcaption{color:var(--muted);line-height:1.5;margin-top:.8rem}
+.screen figcaption strong{font:700 1rem/1.45 Inter,system-ui,sans-serif;color:var(--ink);display:block;margin-bottom:.28rem}
+.screen.full{margin-top:1.3rem}
+.screen.full .screen-link{max-width:920px;margin:auto}
+.feature-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.5rem;align-items:center;padding:1.25rem;background:white;border:1px solid var(--line);border-radius:var(--radius);margin-top:1.35rem}
+.feature-row .feature-copy{padding:.35rem .2rem}
+.feature-row .feature-copy h3{font-size:1.35rem;margin:.35rem 0 .5rem}
+.feature-row .feature-copy p{font-size:.94rem;color:var(--muted)}
+.feature-row .feature-copy .meta-label{margin:0;color:var(--accent)}
+.feature-row figcaption{margin-top:.65rem;color:var(--muted);font-size:.73rem}
+.feature-row figure{min-width:0}
+.checklist{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:.7rem}
+.checklist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:white}
+.checklist strong{font-size:.94rem}
+.checklist p{margin:0;font-size:.92rem;color:var(--muted)}
+.reflect ul{padding-left:1.25rem;margin:1rem 0 0}
+.reflect li{margin:.65rem 0}
+.source-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.65rem}
+.source-list li{padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px;background:white;overflow-wrap:anywhere;font-size:.9rem;color:var(--muted)}
+.source-list a{font-weight:600}
+footer{padding:2rem 0 3rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+@media(max-width:850px){.hero,.section-head,.evidence,.feature-row{grid-template-columns:1fr}.hero-visual{max-width:760px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{gap:.8rem}.feature-row{gap:.8rem}.hero h1{font-size:clamp(2.7rem,8vw,5rem)}.impact article{gap:.8rem}}
+@media(max-width:570px){main,footer{width:calc(100% - 2rem)}header{padding-block:1.8rem 1rem}.hero{padding:1.25rem;border-radius:18px}.meta{gap:1rem}.meta div{padding-left:.65rem}.meta dd{font-size:.85rem}.grid,.grid.two,.use-cases,.screen-grid,.impact article,.checklist li,.protocol{grid-template-columns:1fr}.stats{gap:.55rem}.stat{padding:.8rem .65rem}.stat strong{font-size:1.9rem}.stat span{font-size:.73rem}.flow{grid-template-columns:1fr;gap:.65rem}.flow li{min-height:48px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-.69rem;right:50%;transform:translateX(50%)}.section-nav a{font-size:.76rem}.callout{padding:1.1rem}.callout p{font-size:1.03rem}.feature-row{padding:1rem}.checklist li{gap:.35rem}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.section-nav,.back,.skip{display:none}main,footer{width:100%}.hero,.card,.screen,.feature-row{break-inside:avoid}section{padding-block:1.5rem}a{color:var(--ink)}}
+
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.5rem);letter-spacing:-.058em}
+.hero-copy .project-name{font:600 .9rem/1.45 var(--mono);color:var(--accent);margin-bottom:.6rem}
+.protocol{counter-reset:criterion}.protocol li{display:flex;gap:.55rem;align-items:baseline;counter-increment:criterion}.protocol li::before{content:counter(criterion,decimal-leading-zero);font-family:var(--mono);margin:0;flex-shrink:0;font-size:.75rem}
+.page-overview .card{border-top:3px solid var(--accent)}
+.stat span{display:block}.stat strong{font-size:clamp(2.1rem,4.2vw,3.25rem)}
+.recommendations .card h3{line-height:1.3}.recommendations .card .meta-label{font-size:.73rem}
+@media(max-width:570px){.stats{grid-template-columns:1fr}.stat{padding:1.05rem;display:grid;grid-template-columns:5rem 1fr;align-items:center;gap:1rem}.stat strong{font-size:2rem;margin:0}.stat span{font-size:.85rem}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#study">Skip to case study</a>
+<main id="study">
+<header>
+  <a class="back" href="index.html#projects">&lt; back to portfolio</a>
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Georgia Tech · LMC 3206 · Fall 2026</p>
+      <h1>GAFutures Accessibility Audit</h1>
+      <p class="intro">Investigating barriers to equitable access to financial aid information.</p>
+      <p class="sub">I conducted a manual desktop audit of three GAFutures pages, using a reusable ten-criterion protocol to identify accessible patterns, document barriers and recommend improvements.</p>
+      <a class="prototype-cta" href="#findings">Explore the audit findings ↓</a>
+    </div>
+    <figure class="hero-visual"><a class="screen-link" href="assets/gafutures-audit/federal-directory.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot: GAFutures Federal Aid and Scholarships page with a list of clearly labeled financial aid resources and short descriptions"><img src="assets/gafutures-audit/federal-directory.webp" width="1578" height="950" alt="GAFutures Federal Aid and Scholarships page with a list of clearly labeled financial aid resources and short descriptions" decoding="async"></a><figcaption>Federal Aid &amp; Scholarships · Original audit screenshot. Select any screenshot to view it at full size.</figcaption></figure>
+  </div>
+  <dl class="meta">
+    <div><dt>My role</dt><dd>Individual UX researcher &amp; accessibility evaluator</dd></div>
+    <div><dt>Audience</dt><dd>Current and prospective Georgia higher education students</dd></div>
+    <div><dt>Methods</dt><dd>Manual keyboard walkthrough, cognitive accessibility &amp; WCAG-informed evaluation</dd></div>
+    <div><dt>Deliverables</dt><dd>Audit protocol, documented findings, recommendations &amp; evaluation memo</dd></div>
+  </dl>
+</header>
+<nav class="section-nav" aria-label="Case study sections"><a href="#overview">overview</a><a href="#method">methodology</a><a href="#findings">findings</a><a href="#recommendations">recommendations</a><a href="#validation">validation</a><a href="#reflection">reflection</a></nav>
+<section id="overview">
+  <div class="section-head"><div><p class="eyebrow">&gt; context &amp; challenge</p><h2>Who can access the information needed to pursue higher education?</h2></div><p>GAFutures provides financial aid guidance and eligibility information for Georgia students. When access to critical resources depends on visual interactions or repeated navigation, students who use assistive technology may face additional barriers to understanding their options independently.</p></div>
+  <div class="callout"><span class="meta-label">Research question</span><p>How well do the most general financial aid pages accommodate users with diverse visual, motor and cognitive accessibility needs?</p></div>
+  <div class="grid page-overview">
+    <article class="card"><span class="meta-label">Financial Aid Basics</span><h3>Understand the fundamentals</h3><p>Explanatory content, contextual resources and a supplementary informational video.</p></article>
+    <article class="card"><span class="meta-label">Federal Aid &amp; Scholarships</span><h3>Find relevant resources</h3><p>A directory that connects students with more detailed financial aid information.</p></article>
+    <article class="card"><span class="meta-label">Types of Financial Aid</span><h3>Compare aid options</h3><p>Long-form content with embedded links, section navigation and supplementary video.</p></article>
+  </div>
+  <p class="note">This was an independent academic evaluation of the site as observed in Fall 2026, not work commissioned by GAFutures.</p>
+</section>
+<section id="method">
+  <div class="section-head"><div><p class="eyebrow">&gt; audit methodology</p><h2>How did I make the evaluation systematic?</h2></div><p>I developed a baseline protocol informed by WCAG and cognitive accessibility concepts from class, then applied the same criteria to all three pages. I recorded observations and captured screenshots where I encountered useful patterns or barriers.</p></div>
+  <ol class="flow" aria-label="Audit process"><li>Choose scope</li><li>Define criteria</li><li>Test each page</li><li>Document evidence</li><li>Recommend fixes</li></ol>
+  <h3>My ten-criterion evaluation protocol</h3>
+  <ol class="protocol">
+    <li>Descriptive, distinguishable links and sufficiently large interactive targets</li>
+    <li>Consistent indicators for interactive elements</li>
+    <li>Screen reader availability and access</li>
+    <li>Keyboard-only navigation</li>
+    <li>Video captions, timing and speaker identification; adjustable captions as an additional goal</li>
+    <li>Readable color combinations for low vision and color vision differences</li>
+    <li>Readable layout and navigation when zoomed</li>
+    <li>Subsections reachable within four button presses</li>
+    <li>Plain language, explained terminology and manageable instructions</li>
+    <li>Logical headings, grouping and information hierarchy</li>
+  </ol>
+  <div class="grid two">
+    <article class="card"><span class="meta-label">Tools &amp; approach</span><h3>Manual desktop walkthrough</h3><p>I used a keyboard, browser zoom, Chrome Reading Mode and its read-aloud features, and tested navigation, content links and video captions where present.</p></article>
+    <article class="card"><span class="meta-label">Methodological constraint</span><h3>Separate observation from conformance</h3><p>The screen reader extension I configured failed, so spoken-link observations are based on the reading tools I could access. The four-press criterion is my course audit heuristic, not a formal WCAG requirement. No quantitative contrast or formal conformance tests were performed.</p></article>
+  </div>
+</section>
+<section id="findings">
+  <div class="section-head"><div><p class="eyebrow">&gt; findings &amp; evidence</p><h2>What did the audit reveal?</h2></div><p>The pages offered recognizable navigation, readable visual organization and several useful accessibility features. However, spoken identification of links and the ability to resume reading after following links emerged as important areas for improvement.</p></div>
+  <div class="stats">
+    <div class="stat"><strong>3/3</strong><span>Pages where spoken link identification was unclear or incomplete</span></div>
+    <div class="stat"><strong>1/3</strong><span>Pages with a documented interruption to reading continuity</span></div>
+    <div class="stat"><strong>2/3</strong><span>Pages with keyboard-reachable, captioned videos observed</span></div>
+  </div>
+  <p class="note">Counts summarize the documented page-level observations, not a compliance score. A video was not documented on the Federal Aid &amp; Scholarships page; this is not evidence of a captioning failure there.</p>
+  <article class="feature-row">
+    <div class="feature-copy"><p class="meta-label">Financial Aid Basics · Strengths</p><h3>Flexible ways to consume information</h3><p>Keyboard navigation reached the video player, and the video included appropriately timed captions. Reading Mode also offered variable read-aloud speeds, supporting users who benefit from alternative pacing.</p></div>
+    <figure><a class="screen-link" href="assets/gafutures-audit/captions.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Financial Aid Basics page displaying a video explaining FAFSA with visible timed captions"><img src="assets/gafutures-audit/captions.webp" width="1287" height="954" alt="Financial Aid Basics page displaying a video explaining FAFSA with visible timed captions" loading="lazy" decoding="async"></a><figcaption>Original audit evidence · Informational video with visible captions.</figcaption></figure>
+  </article>
+  <div class="screen-grid">
+    <figure class="screen"><a class="screen-link" href="assets/gafutures-audit/reading-speed.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Chrome Reading Mode showing Financial Aid Basics text, read-aloud controls, and a menu of reading speeds"><img src="assets/gafutures-audit/reading-speed.webp" width="1920" height="1004" alt="Chrome Reading Mode showing Financial Aid Basics text, read-aloud controls, and a menu of reading speeds" loading="lazy" decoding="async"></a><figcaption><strong>Personalized reading pace</strong>The read-aloud speed menu offered a range of speeds in Chrome Reading Mode.</figcaption></figure>
+    <figure class="screen"><a class="screen-link" href="assets/gafutures-audit/reading-link.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Chrome Reading Mode with the scholarship search link visibly focused inside the Financial Aid Basics text"><img src="assets/gafutures-audit/reading-link.webp" width="1916" height="1004" alt="Chrome Reading Mode with the scholarship search link visibly focused inside the Financial Aid Basics text" loading="lazy" decoding="async"></a><figcaption><strong>Recognizable contextual link</strong>A scholarship search link in Reading Mode could be reached with Tab and opened in context. Other links were skipped or not clearly identified aloud during the walkthrough.</figcaption></figure>
+  </div>
+  <article class="feature-row">
+    <div class="feature-copy"><p class="meta-label">Federal Aid &amp; Scholarships · Barrier</p><h3>A clear visual directory, but uncertain spoken navigation</h3><p>Concise resource names and descriptions make this directory visually easy to scan. I could navigate by keyboard, but found no clear way to hear the names and destinations of all the surrounding controls and main-content links using the available tools.</p><p><strong>Potential impact:</strong> students who cannot rely on visual scanning may have difficulty deciding which resource to open.</p></div>
+    <figure><a class="screen-link" href="assets/gafutures-audit/federal-directory.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot: GAFutures Federal Aid and Scholarships page with a list of clearly labeled financial aid resources and short descriptions"><img src="assets/gafutures-audit/federal-directory.webp" width="1578" height="950" alt="GAFutures Federal Aid and Scholarships page with a list of clearly labeled financial aid resources and short descriptions" loading="lazy" decoding="async"></a><figcaption>Original audit evidence · Descriptive, grouped financial aid resources.</figcaption></figure>
+  </article>
+  <article class="feature-row">
+    <div class="feature-copy"><p class="meta-label">Types of Financial Aid · Barrier</p><h3>Following a link disrupted reading continuity</h3><p>Links were relevant to the surrounding text and led to the expected destinations. During my keyboard and reading-mode walkthrough, however, returning to the previous reading position after following a main-content link was difficult. I had to refresh and repeat tab navigation to find my place.</p><p><strong>Potential impact:</strong> added effort, loss of context and cognitive load when exploring essential information.</p></div>
+    <figure><a class="screen-link" href="assets/gafutures-audit/types-of-aid.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot: Types of Financial Aid page with Loans and Work-Study headings and links embedded in explanatory paragraphs"><img src="assets/gafutures-audit/types-of-aid.webp" width="1300" height="951" alt="Types of Financial Aid page with Loans and Work-Study headings and links embedded in explanatory paragraphs" loading="lazy" decoding="async"></a><figcaption>Original audit evidence · Contextual links in the Types of Financial Aid page.</figcaption></figure>
+  </article>
+  <div class="grid two">
+    <article class="card"><h3>Preserve existing strengths</h3><p>Across the audited pages, I observed generally workable keyboard navigation, recognizable links, clear visual separation and logical hierarchy. The pages remained readable in observed zoom tests above 150%.</p></article>
+    <article class="card"><h3>Investigate systemic barriers</h3><p>Spoken-link access and return-to-reading continuity are especially important because these pages connect users to information that can shape their access to financial aid. The findings warrant further testing with actual assistive technologies.</p></article>
+  </div>
+</section>
+<section id="recommendations">
+  <div class="section-head"><div><p class="eyebrow">&gt; recommendations</p><h2>How could the experience become more accessible?</h2></div><p>My original recommendations called for clearer spoken link information and a reliable way to navigate back to the previous reading position. I translated those goals into prioritized, testable web accessibility improvements.</p></div>
+  <div class="grid recommendations">
+    <article class="card"><span class="meta-label">Priority 1 · Link access</span><h3>Expose meaningful link names and roles</h3><p>Review native link semantics, accessible names, focus order and visible focus. Ensure keyboard users and screen reader users can identify each control and understand its destination.</p></article>
+    <article class="card"><span class="meta-label">Priority 2 · Continuity</span><h3>Support reliable return navigation</h3><p>Test browser Back, in-page anchors and focus restoration where applicable. Maintain reading context without introducing shortcuts that override a user's browser or assistive technology.</p></article>
+    <article class="card"><span class="meta-label">Maintain · Existing strengths</span><h3>Protect clarity during iteration</h3><p>Retain descriptive link labels, logical heading structure, plain language, captioned video and responsive reflow. Use landmarks and skip links to make lengthy pages easier to traverse.</p></article>
+  </div>
+  <p class="note">These are proposed improvements informed by the audit, not changes implemented on the GAFutures website.</p>
+</section>
+<section id="validation">
+  <div class="section-head"><div><p class="eyebrow">&gt; validation &amp; next steps</p><h2>How would I verify the recommendations?</h2></div><p>The original audit identified opportunities rather than measuring remediation outcomes. A more rigorous follow-up would combine repeatable technical checks with research involving people who use assistive technology.</p></div>
+  <ul class="checklist">
+    <li><strong>Screen reader + keyboard</strong><p>Use a working desktop screen reader to verify accessible link names, roles, focus order and navigation across all three pages.</p></li>
+    <li><strong>Return to reading</strong><p>Follow in-content links and verify that users can resume at a meaningful point without repeatedly tabbing through unrelated content.</p></li>
+    <li><strong>Visual and media checks</strong><p>Measure color contrast; test zoom and reflow against the applicable WCAG criteria; verify video caption accuracy and controls.</p></li>
+    <li><strong>Inclusive usability evaluation</strong><p>Invite students with varied accessibility needs to locate aid information, explain options and follow relevant resources. Observe completion, barriers and perceived effort.</p></li>
+  </ul>
+  <p class="note">No participants with disabilities were recruited for this individual audit. The follow-up plan is proposed, and no conformance certification or measured improvement is claimed.</p>
+</section>
+<section id="reflection" class="reflect">
+  <div class="section-head"><div><p class="eyebrow">&gt; reflection</p><h2>Accessibility is part of access to opportunity.</h2></div><p>The project challenged my assumptions about accessibility on government-sponsored sites. It helped me see how a confusing interaction can become a systemic barrier when the information at stake is access to higher education.</p></div>
+  <ul><li><strong>Design with people, not assumptions:</strong> my experience as a temporarily able-bodied evaluator cannot substitute for the lived experiences of people with disabilities.</li><li><strong>Consider cognitive accessibility:</strong> reliable navigation, clear language and manageable information can reduce the burden of seeking financial aid.</li><li><strong>Document limitations:</strong> a repeatable protocol and transparent evidence make findings easier for another researcher to investigate and validate.</li></ul>
+  <div class="callout"><span class="meta-label">From research to design</span><p>This audit became the research foundation for AccessLens, my separate interactive learning prototype that helps early-career designers diagnose accessibility issues and plan repairs.</p><a class="prototype-cta" href="accesslens-case-study.html">Read the AccessLens case study →</a></div>
+  <p class="note">Case study sources: LMC 3206 Accessibility Audit Final and Accessibility Audit Project Evaluation Memo, Fall 2026. All screenshots are taken from the original audit documentation; they are not live-site or post-remediation evidence.</p>
+</section>
+</main>
+<footer><a class="back" href="index.html#projects">&lt; back to Soncera Adams's portfolio</a><a href="#study">back to top ↑</a></footer>
+</body>
+</html>
