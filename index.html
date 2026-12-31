@@ -76,16 +76,21 @@
     position:sticky;
     top:0;
     z-index:40;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    flex-wrap:wrap;
-    padding:12px 20px;
     background:rgba(243,239,229,.96);
     backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
+  }
+  .hero-nav-inner{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:10px;
+    flex-wrap:wrap;
+    padding:12px 32px;
   }
   .hero-nav a{
     font-family:'JetBrains Mono',monospace;
@@ -110,13 +115,30 @@
     background:#fdfbff;
   }
   .hero-nav a::before{content:">";color:var(--purple-deep)}
+  .hero-nav .home-link{
+    width:44px;
+    min-width:44px;
+    height:44px;
+    padding:0;
+    justify-content:flex-start;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:var(--hi-purple);
+  }
+  .hero-nav .home-link::before{content:none}
+  .hero-nav .home-link svg{width:30px;height:30px;display:block;flex:none}
+  .hero-nav .home-link:hover{color:var(--purple-deep);background:transparent}
+  #top{scroll-margin-top:88px}
   .hero-nav a:focus-visible,.card-details-button:focus-visible,.project-study-direct:focus-visible{outline:2px solid var(--purple-deep);outline-offset:4px}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   @media (max-width:640px){
     .hero-left h1{font-size:36px}
     .hero{padding:40px 18px 56px}
-    .hero-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 12px;gap:6px}
-    .hero-nav a{font-size:clamp(10px,3.1vw,12px);padding:7px 9px;gap:5px;min-height:44px}
+    .hero-nav-inner{display:grid;grid-template-columns:44px repeat(2,minmax(0,1fr));padding:8px 18px;gap:6px}
+    .hero-nav a{font-size:clamp(10px,3.1vw,12px);padding:7px 9px;gap:5px;min-height:44px;white-space:normal;line-height:1.3;text-align:center}
+    .hero-nav .home-link{grid-row:1 / span 2;align-self:center;padding:0;justify-content:flex-start}
+    #top{scroll-margin-top:128px}
   }
   /* ---------- section headers ---------- */
   .section-head{
@@ -538,10 +560,15 @@
 <body>
 
 <nav class="hero-nav" aria-label="Portfolio sections">
-  <a href="#projects">ux design</a>
-  <a href="#websites">web experience</a>
-  <a href="#creative">creative computing</a>
-  <a href="#resume">resume</a>
+  <div class="hero-nav-inner">
+    <a class="home-link" href="#top" aria-label="Home: back to introduction" title="Back to home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h5v-6h4v6h5V9"/></svg>
+    </a>
+    <a href="#projects">ux design</a>
+    <a href="#websites">web experience</a>
+    <a href="#creative">creative computing</a>
+    <a href="#resume">resume</a>
+  </div>
 </nav>
 
 <header class="hero" id="top">
