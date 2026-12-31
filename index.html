@@ -502,6 +502,7 @@
     cursor:pointer; text-align:left;
   }
   .project-study-direct{ align-self:flex-start; text-underline-offset:3px; }
+  .project-quick-links{ display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
   .card-details-button:focus-visible,.project-study-direct:focus-visible{
     outline:2px solid var(--purple-deep); outline-offset:4px; border-radius:2px;
   }
@@ -603,6 +604,7 @@ const projects = [ { title: "AccessLens", category: "web design", tags: ["access
     gradient: ["#DDD4F0", "#BDB0E5"],
     cover: "elsewhere",
     desc: "A research-driven planning prototype that helps college students balance competing commitments, rest, and personal goals.",
+    link: "https://www.figma.com/proto/stPRabNrZWBPetlwzCwMoA/CS3751-Final-Project--College-Wellbeing--Copy-?node-id=4-2&p=f&t=ZBf7nSRn31L88CIb-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=4%3A2&show-proto-sidebar=1",
     study: "elsewhere-case-study.html",
     directStudy: true
   },
@@ -699,7 +701,7 @@ function renderProjects(list){
         <p>${p.desc.slice(0,90)}${p.desc.length>90?'…':''}</p>
         <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
         ${p.study ? `<button type="button" class="card-link card-details-button" aria-label="View ${p.title} details">&gt; view details</button>` : '<span class="card-link">&gt; view details</span>'}
-        ${p.directStudy ? `<a class="card-link project-study-direct" href="${p.study}" aria-label="Read ${p.title} UI/UX case study">&gt; link to UI study</a>` : ''}
+        ${p.directStudy ? `<div class="project-quick-links"><a class="card-link project-study-direct" href="${p.study}" aria-label="Read ${p.title} UI/UX case study">&gt; link to UI study</a>${p.link ? `<a class="card-link project-study-direct" href="${p.link.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.title} Figma prototype">&gt; prototype</a>` : ''}</div>` : ''}
       </div>`;
     card.addEventListener('click', (event) => { if (!event.target.closest('a')) openModal(p); });
     grid.appendChild(card);
