@@ -482,6 +482,29 @@
     .grid{ grid-template-columns:1fr; }
     .wrap{ padding:48px 18px 0; }
   }
+  /* Elsewhere concept cover, rendered rather than represented as a prototype screenshot */
+  .elsewhere-cover{
+    display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+    align-items:center; gap:12px; width:100%; max-width:480px; padding:8px;
+    color:#30264d; text-align:left; letter-spacing:normal;
+  }
+  .elsewhere-wordmark{font-family:Inter,sans-serif;font-size:clamp(25px,3vw,35px);font-weight:800;letter-spacing:-.065em;line-height:1.05;}
+  .elsewhere-cover small{display:block;font:500 10px/1.45 Inter,sans-serif;margin-top:6px;}
+  .elsewhere-plan{display:grid;gap:5px;border-radius:10px;background:#fff;padding:9px;box-shadow:0 5px 18px #30264d1f;transform:rotate(3deg);}
+  .elsewhere-plan span{display:block;border-radius:4px;padding:4px 6px;font:600 9px/1.1 Inter,sans-serif;color:#30264d;}
+  .elsewhere-plan span:nth-child(1),.elsewhere-plan span:nth-child(3){background:#dce7d6;}
+  .elsewhere-plan span:nth-child(2){background:#ede7f6;}
+  .elsewhere-plan span:nth-child(4){background:#f1d9d0;}
+  .modal-media .elsewhere-cover{max-width:440px;padding:16px;}
+  /* Case-study controls */
+  .card-details-button{
+    align-self:flex-start; border:0; padding:0; background:transparent;
+    cursor:pointer; text-align:left;
+  }
+  .project-study-direct{ align-self:flex-start; text-underline-offset:3px; }
+  .card-details-button:focus-visible,.project-study-direct:focus-visible{
+    outline:2px solid var(--purple-deep); outline-offset:4px; border-radius:2px;
+  }
 </style>
 </head>
 <body>
@@ -574,6 +597,16 @@
    ========================================================= */
 const projects = [ { title: "AccessLens", category: "web design", tags: ["accessibility", "ux design", "figma"], gradient: ["#EDE7F6", "#C7BEEA"], desc: "An interactive Figma prototype that turns a GAFutures accessibility audit into a learning tool for new designers and developers.", link: "https://www.figma.com/proto/TANorDeMsGpDvcXF75Dteg/-LMC-3206--Resource-Build?node-id=1-7&p=f&t=9lwsjwXTvniYR6Mg-1&scaling=min-zoom&content-scaling=fixed&page-id=1%3A2&starting-point-node-id=1%3A7", study: "accesslens-case-study.html" },
   {
+    title: "Elsewhere",
+    category: "product design",
+    tags: ["hci", "ux research", "interaction design"],
+    gradient: ["#DDD4F0", "#BDB0E5"],
+    cover: "elsewhere",
+    desc: "A research-driven planning prototype that helps college students balance competing commitments, rest, and personal goals.",
+    study: "elsewhere-case-study.html",
+    directStudy: true
+  },
+  {
     title: "Notion Theme Generator",
     category: "web design",
     tags: ["notion", "widget", "javascript"],
@@ -648,19 +681,27 @@ function mediaCSS(p){
   return p.image ? `url('${p.image}') center/cover no-repeat` : gradCSS(p.gradient);
 }
 
+function projectMediaContent(p){
+  if (p.cover === "elsewhere") {
+    return '<div class="elsewhere-cover" aria-hidden="true"><div><div class="elsewhere-wordmark">elsewhere.</div><small>Make room for life beyond deadlines.</small></div><div class="elsewhere-plan"><span>08:00 · Walk</span><span>09:00 · Study</span><span>12:00 · Rest</span><span>16:00 · Work</span></div></div>';
+  }
+  return p.image ? '' : 'project screenshot';
+}
+
 function renderProjects(list){
   grid.innerHTML = '';
   list.forEach((p, i) => {
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
-        <div class="card-media" style="background:${mediaCSS(p)}">${p.image ? '' : 'project screenshot'}</div>      <div class="card-body">
+        <div class="card-media" style="background:${mediaCSS(p)}">${projectMediaContent(p)}</div>      <div class="card-body">
         <h3>${p.title}</h3>
         <p>${p.desc.slice(0,90)}${p.desc.length>90?'…':''}</p>
         <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-        ${p.study ? '<button type="button" class="card-link" aria-label="View AccessLens details">&gt; view details</button>' : '<span class="card-link">&gt; view details</span>'}
+        ${p.study ? `<button type="button" class="card-link card-details-button" aria-label="View ${p.title} details">&gt; view details</button>` : '<span class="card-link">&gt; view details</span>'}
+        ${p.directStudy ? `<a class="card-link project-study-direct" href="${p.study}" aria-label="Read ${p.title} UI/UX case study">&gt; link to UI study</a>` : ''}
       </div>`;
-    card.addEventListener('click', () => openModal(p));
+    card.addEventListener('click', (event) => { if (!event.target.closest('a')) openModal(p); });
     grid.appendChild(card);
   });
 }
@@ -683,7 +724,7 @@ function buildFilters(){
 
 function openModal(p){
   document.getElementById('modalMedia').style.background = mediaCSS(p);
-  document.getElementById('modalMedia').textContent = p.image ? '' : 'project screenshot';
+  document.getElementById('modalMedia').innerHTML = projectMediaContent(p);
   document.getElementById('modalTitle').textContent = p.title;
   document.getElementById('modalDesc').textContent = p.desc;
   document.getElementById('modalTags').innerHTML = p.tags.map(t=>`<span class="tag">${t}</span>`).join('');
@@ -697,7 +738,7 @@ if (p.study) {
   studyLink.className = 'card-link project-study-link';
   studyLink.href = p.study;
   studyLink.textContent = '> view case study';
-  studyLink.style.marginInlineStart = '1rem';
+  studyLink.style.marginInlineStart = p.link ? '1rem' : '0';
   linkRow.append(studyLink);
 }
 overlay.classList.add('open');
@@ -761,3 +802,4 @@ fetch('resume.pdf', { method:'HEAD' }).then(res => {
 
 </body>
 </html>
+
