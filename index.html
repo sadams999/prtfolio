@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Soncera Adams — Projects, Websites & Resume</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --cream:#F3EFE5;
@@ -482,20 +482,24 @@
     .grid{ grid-template-columns:1fr; }
     .wrap{ padding:48px 18px 0; }
   }
-  /* Elsewhere concept cover, rendered rather than represented as a prototype screenshot */
-  .elsewhere-cover{
-    display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
-    align-items:center; gap:12px; width:100%; max-width:480px; padding:8px;
-    color:#30264d; text-align:left; letter-spacing:normal;
-  }
-  .elsewhere-wordmark{font-family:Inter,sans-serif;font-size:clamp(25px,3vw,35px);font-weight:800;letter-spacing:-.065em;line-height:1.05;}
-  .elsewhere-cover small{display:block;font:500 10px/1.45 Inter,sans-serif;margin-top:6px;}
-  .elsewhere-plan{display:grid;gap:5px;border-radius:10px;background:#fff;padding:9px;box-shadow:0 5px 18px #30264d1f;transform:rotate(3deg);}
-  .elsewhere-plan span{display:block;border-radius:4px;padding:4px 6px;font:600 9px/1.1 Inter,sans-serif;color:#30264d;}
-  .elsewhere-plan span:nth-child(1),.elsewhere-plan span:nth-child(3){background:#dce7d6;}
-  .elsewhere-plan span:nth-child(2){background:#ede7f6;}
-  .elsewhere-plan span:nth-child(4){background:#f1d9d0;}
-  .modal-media .elsewhere-cover{max-width:440px;padding:16px;}
+  /* Elsewhere: prototype typography, wordmark and actual UI imagery */
+  .elsewhere-card{border-color:#ded4cc;background:#fbf9f5}
+  .elsewhere-card .card-body h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-size:25px;line-height:1.13;letter-spacing:-.035em;color:#2c2724}
+  .elsewhere-card .card-link{color:#824e3b}
+  .elsewhere-card .tag{background:#f1e3dc;border-color:#e4d3c9;color:#68483e}
+  .elsewhere-card .tag:nth-child(2){background:#e0e7df;border-color:#d2ddd1;color:#3b5143}
+  .elsewhere-card .tag:nth-child(3){background:#dfe6e9;border-color:#d1dce1;color:#394f58}
+  .elsewhere-card .card-media,.modal-media:has(.elsewhere-cover){padding:0;overflow:hidden}
+  .elsewhere-cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;width:100%;height:100%;overflow:hidden;position:relative;letter-spacing:normal;background:linear-gradient(120deg,#f7f6f2 0%,#f7f6f2 51%,#e8d3c9 100%)}
+  .elsewhere-brand{display:block;width:100%;max-width:244px;height:auto;mix-blend-mode:multiply}
+  .elsewhere-brand-wrap{padding:14px 0 14px 12px;z-index:2}
+  .elsewhere-phones{height:100%;position:relative;min-width:0;overflow:hidden}
+  .elsewhere-phones img{width:61%;height:auto;position:absolute;border-radius:9px;border:1px solid #cfc0b7;box-shadow:0 8px 18px #64473b35}
+  .elsewhere-phones img:first-child{top:6%;left:4%;transform:rotate(-8deg)}
+  .elsewhere-phones img:last-child{top:21%;left:38%;transform:rotate(7deg)}
+  .modal-media .elsewhere-cover{grid-template-columns:1fr 1fr}
+  .modal-media .elsewhere-brand-wrap{padding-left:2rem}
+  .modal-media .elsewhere-phones img{width:min(55%,147px)}
   /* Case-study controls */
   .card-details-button{
     align-self:flex-start; border:0; padding:0; background:transparent;
@@ -601,7 +605,7 @@ const projects = [ { title: "AccessLens", category: "web design", tags: ["access
     title: "Elsewhere",
     category: "product design",
     tags: ["hci", "ux research", "interaction design"],
-    gradient: ["#DDD4F0", "#BDB0E5"],
+    gradient: ["#F7F6F2", "#E8D3C9"],
     cover: "elsewhere",
     desc: "A research-driven planning prototype that helps college students balance competing commitments, rest, and personal goals.",
     link: "https://www.figma.com/proto/stPRabNrZWBPetlwzCwMoA/CS3751-Final-Project--College-Wellbeing--Copy-?node-id=4-2&p=f&t=ZBf7nSRn31L88CIb-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=4%3A2&show-proto-sidebar=1",
@@ -685,7 +689,7 @@ function mediaCSS(p){
 
 function projectMediaContent(p){
   if (p.cover === "elsewhere") {
-    return '<div class="elsewhere-cover" aria-hidden="true"><div><div class="elsewhere-wordmark">elsewhere.</div><small>Make room for life beyond deadlines.</small></div><div class="elsewhere-plan"><span>08:00 · Walk</span><span>09:00 · Study</span><span>12:00 · Rest</span><span>16:00 · Work</span></div></div>';
+    return '<div class="elsewhere-cover"><div class="elsewhere-brand-wrap"><img class="elsewhere-brand" src="assets/elsewhere/brand.webp" alt="Elsewhere — Make room for life" width="224" height="80"></div><div class="elsewhere-phones" aria-hidden="true"><img src="assets/elsewhere/dashboard.webp" width="390" height="868" alt=""><img src="assets/elsewhere/goals.webp" width="390" height="868" alt=""></div></div>';
   }
   return p.image ? '' : 'project screenshot';
 }
@@ -694,7 +698,7 @@ function renderProjects(list){
   grid.innerHTML = '';
   list.forEach((p, i) => {
     const card = document.createElement('div');
-    card.className = 'card';
+    card.className = p.cover === 'elsewhere' ? 'card elsewhere-card' : 'card';
     card.innerHTML = `
         <div class="card-media" style="background:${mediaCSS(p)}">${projectMediaContent(p)}</div>      <div class="card-body">
         <h3>${p.title}</h3>
