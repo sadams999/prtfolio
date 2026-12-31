@@ -500,6 +500,19 @@
   .modal-media .elsewhere-cover{grid-template-columns:1fr 1fr}
   .modal-media .elsewhere-brand-wrap{padding-left:2rem}
   .modal-media .elsewhere-phones img{width:min(55%,147px)}
+  /* AccessLens — use the prototype's original brand and desktop UI. */
+  .accesslens-card{border-color:#d9d0e4;background:#faf8fd}
+  .accesslens-card .card-body h3{font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:750;letter-spacing:-.035em;color:#221731}
+  .accesslens-card .card-link{color:#5533a6}
+  .accesslens-card .tag{background:#eee7f8;border-color:#d9cde9;color:#5533a6}
+  .accesslens-card .card-media,.modal-media:has(.accesslens-cover){padding:0;overflow:hidden}
+  .accesslens-cover{position:relative;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;width:100%;height:100%;background:linear-gradient(120deg,#221731 0%,#221731 48%,#5533a6 100%);overflow:hidden;letter-spacing:normal}
+  .accesslens-brand-wrap{padding:12px 0 12px 10px;z-index:2}
+  .accesslens-brand{display:block;width:100%;max-width:190px;height:auto;border-radius:4px}
+  .accesslens-preview{position:relative;height:100%;min-width:0}
+  .accesslens-preview img{display:block;position:absolute;width:112%;max-width:330px;height:auto;left:2%;top:50%;transform:translateY(-50%) rotate(-5deg);border:2px solid #bc9ded;border-radius:7px;box-shadow:0 8px 22px #100c1c70}
+  .modal-media .accesslens-brand-wrap{padding-left:24px}
+  .modal-media .accesslens-preview img{width:95%}
   /* Case-study controls */
   .card-details-button{
     align-self:flex-start; border:0; padding:0; background:transparent;
@@ -600,7 +613,7 @@
    gradient: any two hex colors for the placeholder thumbnail
    (used until you swap in a real screenshot — see note below)
    ========================================================= */
-const projects = [ { title: "AccessLens", category: "web design", tags: ["accessibility", "ux design", "figma"], gradient: ["#EDE7F6", "#C7BEEA"], desc: "An interactive Figma prototype that turns a GAFutures accessibility audit into a learning tool for new designers and developers.", link: "https://www.figma.com/proto/TANorDeMsGpDvcXF75Dteg/-LMC-3206--Resource-Build?node-id=1-7&p=f&t=9lwsjwXTvniYR6Mg-1&scaling=min-zoom&content-scaling=fixed&page-id=1%3A2&starting-point-node-id=1%3A7", study: "accesslens-case-study.html" },
+const projects = [ { title: "AccessLens", category: "web design", tags: ["accessibility", "ux design", "figma"], gradient: ["#221731", "#5533A6"], cover: "accesslens", desc: "A guided accessibility audit that teaches early-career designers how to identify barriers, understand their impact, and plan fixes.", link: "https://www.figma.com/proto/TANorDeMsGpDvcXF75Dteg/-LMC-3206--Resource-Build?node-id=1-7&starting-point-node-id=1%3A7", study: "accesslens-case-study.html", directStudy: true },
   {
     title: "Elsewhere",
     category: "product design",
@@ -688,6 +701,9 @@ function mediaCSS(p){
 }
 
 function projectMediaContent(p){
+  if (p.cover === "accesslens") {
+    return '<div class="accesslens-cover"><div class="accesslens-brand-wrap"><img class="accesslens-brand" src="assets/accesslens/brand.webp" alt="AccessLens" width="190" height="64"></div><div class="accesslens-preview" aria-hidden="true"><img src="assets/accesslens/dashboard.webp" width="1040" height="640" alt=""></div></div>';
+  }
   if (p.cover === "elsewhere") {
     return '<div class="elsewhere-cover"><div class="elsewhere-brand-wrap"><img class="elsewhere-brand" src="assets/elsewhere/brand.webp" alt="Elsewhere — Make room for life" width="224" height="80"></div><div class="elsewhere-phones" aria-hidden="true"><img src="assets/elsewhere/dashboard.webp" width="390" height="868" alt=""><img src="assets/elsewhere/goals.webp" width="390" height="868" alt=""></div></div>';
   }
@@ -698,7 +714,7 @@ function renderProjects(list){
   grid.innerHTML = '';
   list.forEach((p, i) => {
     const card = document.createElement('div');
-    card.className = p.cover === 'elsewhere' ? 'card elsewhere-card' : 'card';
+    card.className = p.cover === 'elsewhere' ? 'card elsewhere-card' : p.cover === 'accesslens' ? 'card accesslens-card' : 'card';
     card.innerHTML = `
         <div class="card-media" style="background:${mediaCSS(p)}">${projectMediaContent(p)}</div>      <div class="card-body">
         <h3>${p.title}</h3>
