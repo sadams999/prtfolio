@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Soncera Adams — Projects, Websites & Resume</title>
+<title>Soncera Adams — UX Design, Creative Computing &amp; Web Experience</title>
+<meta name="description" content="Soncera Adams, Georgia Tech Computational Media student: UX research, product design, creative computing, and professional web development.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -11,7 +12,7 @@
     --cream:#F3EFE5;
     --white:#FFFFFF;
     --ink:#1C1B19;
-    --black:#000000
+    --black:#000000;
     --muted:#6B675F;
     --purple:#7C71C9;
     --hi-purple:#645C96;
@@ -90,7 +91,7 @@
     box-shadow:var(--shadow);
     z-index:40;
   }
-  .hero-nav button{
+  .hero-nav a{
     font-family:'JetBrains Mono',monospace;
     font-size:14px;
     color:var(--ink);
@@ -105,16 +106,18 @@
     cursor:pointer;
     transition:border-color .15s ease, transform .15s ease;
   }
-  .hero-nav button:hover{
+  .hero-nav a:hover{
     border-color:var(--purple);
     transform:translateX(3px);
   }
-  .hero-nav button::before{ content:">"; color:var(--purple); }
+  .hero-nav a::before{ content:">"; color:var(--purple-deep); }
+  .hero-nav a:focus-visible,.card-details-button:focus-visible,.project-study-direct:focus-visible{outline:2px solid var(--purple-deep);outline-offset:4px}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   @media (max-width:640px){
     .hero-left h1{ font-size:36px; }
     .hero{ padding:40px 18px 56px; }
-    .hero-nav.docked{ top:12px; right:12px; padding:6px; }
-    .hero-nav.docked button{ padding:8px 12px; font-size:12.5px; }
+    .hero-nav.docked{ top:8px; left:8px; right:8px; padding:6px; gap:5px; flex-wrap:wrap; justify-content:center; border-radius:18px; }
+    .hero-nav.docked a{ padding:7px 9px; font-size:11.5px; gap:4px; }
   }
   /* ---------- section headers ---------- */
   .section-head{
@@ -144,35 +147,11 @@
     margin:0;
   }
   section{
-    padding-bottom:96px;
+    padding-bottom:72px;
+    scroll-margin-top:88px;
   }
-
-  /* ---------- filter chips ---------- */
-  .filters{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-bottom:28px;
-  }
-  .chip{
-    font-family:'JetBrains Mono',monospace;
-    font-size:13px;
-    padding:9px 16px;
-    border-radius:999px;
-    border:1.5px solid var(--line);
-    background:var(--white);
-    color:var(--ink);
-    cursor:pointer;
-    transition:all .15s ease;
-  }
-  .chip:hover{ border-color:var(--purple); }
-  .chip.active{
-    background:var(--ink);
-    border-color:var(--ink);
-    color:var(--cream);
-  }
-  .chip::before{ content:"> "; color:var(--purple); }
-  .chip.active::before{ color:var(--purple); }
+  section + section{border-top:1px solid var(--line);padding-top:48px}
+  @media(max-width:640px){section{padding-bottom:50px;scroll-margin-top:116px}section+section{padding-top:36px}.section-head h2{font-size:27px}.section-head{gap:10px;margin-bottom:24px}}
 
   /* ---------- project grid ---------- */
   .grid{
@@ -180,6 +159,12 @@
     grid-template-columns:repeat(3,1fr);
     gap:22px;
   }
+  .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .featured-grid .card-media{height:220px}
+  .featured-grid .card-body{padding:22px 24px 24px;gap:12px}
+  .featured-grid .card-body h3{font-size:20px}
+  .featured-grid .card-body p{font-size:14px}
+  .featured-grid .project-quick-links{margin-top:auto}
   .card{
     background:var(--white);
     border-radius:var(--radius);
@@ -207,6 +192,7 @@
     text-align:center;
     padding:12px;
   }
+  .card-media .text-preview{color:#62442e;font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.025em}
   .card-body{
     padding:20px 20px 22px;
     display:flex;
@@ -479,7 +465,9 @@
     .resume-panel{ grid-template-columns:1fr; }
   }
   @media (max-width:560px){
-    .grid{ grid-template-columns:1fr; }
+    .grid,.featured-grid{ grid-template-columns:1fr; }
+    .featured-grid .card-media{height:190px}
+    .featured-grid .card-body{padding:20px;gap:10px}
     .wrap{ padding:48px 18px 0; }
   }
   /* Elsewhere: prototype wordmark and UI imagery; shared project card styles */
@@ -522,6 +510,15 @@
   .gafutures-preview img{display:block;position:absolute;width:121%;max-width:355px;height:auto;left:3%;top:50%;transform:translateY(-50%) rotate(-5deg);border:2px solid #aecfe2;border-radius:7px;box-shadow:0 8px 22px #162b4040}
   .modal-media .gafutures-brand-wrap{padding-left:24px}
   .modal-media .gafutures-preview img{width:95%}
+  .featured-grid .elsewhere-brand{max-width:260px}
+  .featured-grid .elsewhere-brand-wrap{padding-left:18px}
+  .featured-grid .elsewhere-phones img{width:48%;max-width:135px}
+  .featured-grid .elsewhere-phones img:last-child{left:42%}
+  .featured-grid .accesslens-brand{max-width:230px}
+  .featured-grid .accesslens-brand-wrap,.featured-grid .uworld-brand-wrap,.featured-grid .gafutures-brand-wrap{padding-left:18px}
+  .featured-grid .accesslens-preview img,.featured-grid .uworld-preview img,.featured-grid .gafutures-preview img{max-width:420px;width:110%}
+  .featured-grid .uworld-brand,.featured-grid .gafutures-brand{font-size:clamp(24px,3.1vw,36px)}
+  @media(max-width:560px){.featured-grid .uworld-brand,.featured-grid .gafutures-brand{font-size:clamp(22px,6.3vw,30px)}.featured-grid .elsewhere-phones img{width:53%}}
   /* Case-study controls */
   .card-details-button{
     align-self:flex-start; border:0; padding:0; background:transparent;
@@ -539,39 +536,48 @@
 <header class="hero" id="top">
   <div class="hero-left">
     <h1><span class="hi">Hello,</span><br>I'm <span class="name">Soncera Adams</span></h1>
-    <p>Computational Media student focused on Interaction Design and Software Development. Below: selected projects, websites I've designed, and my resume.</p>
+    <p>Computational Media student at Georgia Tech focused on human-centered design, interaction design, and software development. I connect UX research and visual design with technical implementation.</p>
   </div>
-  <nav class="hero-nav">
-    <button type="button" data-target="projects">projects</button>
-    <button type="button" data-target="websites">websites</button>
-    <button type="button" data-target="resume">resume</button>
+  <nav class="hero-nav" aria-label="Portfolio sections">
+    <a href="#projects">ux design</a>
+    <a href="#creative">creative computing</a>
+    <a href="#websites">web experience</a>
+    <a href="#resume">resume</a>
   </nav>
 </header>
 
-<div class="wrap">
+<main class="wrap">
 
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects">
+  <!-- ============ FEATURED UX & PRODUCT DESIGN ============ -->
+  <section id="projects" aria-labelledby="ux-heading">
     <div class="section-head">
       <div>
         <span class="eyebrow mono">&gt; selected work</span>
-        <h2>Projects</h2>
+        <h2 id="ux-heading">UX &amp; Product Design</h2>
       </div>
-      <p class="section-sub">Filter by type, click any card for details.</p>
+      <p class="section-sub">Research, interaction design, accessibility, and high-fidelity prototyping.</p>
     </div>
-
-    <div class="filters" id="filters"></div>
-    <div class="grid" id="projectGrid"></div>
+    <div class="grid featured-grid" id="projectGrid"></div>
   </section>
 
-  <!-- ============ WEBSITES ============ -->
-  <section id="websites">
+  <!-- ============ CREATIVE COMPUTING ============ -->
+  <section id="creative" aria-labelledby="creative-heading">
     <div class="section-head">
       <div>
-        <span class="eyebrow mono">&gt; on the web</span>
-        <h2>Websites I've designed</h2>
+        <h2 id="creative-heading">Creative Computing &amp; Development</h2>
       </div>
-      <p class="section-sub">Live previews of sites I built or helped design. Click on "link to UI study" for more details</p>
+      <p class="section-sub">Interactive experiments demonstrating programming, creative problem-solving, and technical implementation.</p>
+    </div>
+    <div class="grid" id="creativeGrid"></div>
+  </section>
+
+  <!-- ============ PROFESSIONAL WEB EXPERIENCE ============ -->
+  <section id="websites" aria-labelledby="web-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="web-heading">Professional Web Experience</h2>
+      </div>
+      <p class="section-sub">Web development, content management, and real-world digital experiences.</p>
     </div>
     <div class="site-grid" id="siteGrid"></div>
   </section>
@@ -600,11 +606,11 @@
     </div>
   </section>
 
-</div>
+</main>
 
 <!-- ============ MODAL ============ -->
 <div class="overlay" id="overlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button class="modal-close" id="modalClose">&lt; back</button>
     <div class="modal-media" id="modalMedia"></div>
     <div class="modal-body">
@@ -622,9 +628,9 @@
    gradient: any two hex colors for the placeholder thumbnail
    (used until you swap in a real screenshot — see note below)
    ========================================================= */
-const projects = [ { title: "AccessLens", category: "web design", tags: ["accessibility", "ux design", "figma"], gradient: ["#221731", "#5533A6"], cover: "accesslens", desc: "A guided accessibility audit that teaches early-career designers how to identify barriers, understand their impact, and plan fixes.", link: "https://www.figma.com/proto/TANorDeMsGpDvcXF75Dteg/-LMC-3206--Resource-Build?node-id=1-7&starting-point-node-id=1%3A7", study: "accesslens-case-study.html", directStudy: true },
+const projects = [ { title: "AccessLens", group: "featured", summary: "An interactive learning prototype that turns accessibility audit findings into practical repair guidance.", category: "web design", tags: ["accessibility", "ux design", "figma"], gradient: ["#221731", "#5533A6"], cover: "accesslens", desc: "A guided accessibility audit that teaches early-career designers how to identify barriers, understand their impact, and plan fixes.", link: "https://www.figma.com/proto/TANorDeMsGpDvcXF75Dteg/-LMC-3206--Resource-Build?node-id=1-7&starting-point-node-id=1%3A7", study: "accesslens-case-study.html", directStudy: true },
   {
-    title: "Elsewhere",
+    title: "Elsewhere", group: "featured", summary: "A research-driven planning experience for balancing college commitments, rest, and personal goals.",
     category: "product design",
     tags: ["hci", "ux research", "interaction design"],
     gradient: ["#F7F6F2", "#E8D3C9"],
@@ -635,7 +641,7 @@ const projects = [ { title: "AccessLens", category: "web design", tags: ["access
     directStudy: true
   },
   {
-    title: "UWorld Redesign",
+    title: "UWorld Redesign", group: "featured", summary: "An accessible exam-preparation redesign concept with flexible study tools and audio-visual learning support.",
     category: "product design",
     tags: ["edtech", "ux research", "accessibility"],
     gradient: ["#F2F5FA", "#D4E5F4"],
@@ -646,7 +652,7 @@ const projects = [ { title: "AccessLens", category: "web design", tags: ["access
     directStudy: true
   },
   {
-    title: "GAFutures Accessibility Audit",
+    title: "GAFutures Accessibility Audit", group: "featured", summary: "A manual accessibility audit of three financial aid pages, documenting barriers and actionable recommendations.",
     category: "ux research",
     tags: ["accessibility", "ux research", "wcag"],
     gradient: ["#F2F7FA", "#CEE2F0"],
@@ -657,34 +663,34 @@ const projects = [ { title: "AccessLens", category: "web design", tags: ["access
     directStudy: true
   },
   {
-    title: "Notion Theme Generator",
+    title: "Notion Theme Generator", group: "creative", summary: "A customizable dashboard with interactive widgets and personal theme generation.",
     category: "web design",
-    tags: ["notion", "widget", "javascript"],
+    tags: ["javascript", "ui customization", "widgets"],
     gradient: ["#EDE7F6","#C7BEEA"],
     image: "notionss.png",
     desc: "A theme-generating personal Notion dashboard with a custom widget for tracking schedules, motivational quotes, and saved media, built to make a default Notion workspace feel personal.",
     link: "notion.html"
   },
   {
-    title: "Choose your Agent - Valorant Quiz",
+    title: "Choose your Agent - Valorant Quiz", group: "creative", summary: "A character-matching quiz with interactive form input and a personalized results page.",
     category: "game dev",
-    tags: ["character design", "narrative", "ui"],
+    tags: ["html", "forms", "interaction design"],
     gradient: ["#1D1926","#3E2E7A"],
     image: "valquizss.png",
-    desc: "A concept pitch for a League of Legends-style agent, exploring kit design, lore, and a stylized announcer-screen UI treatment.",
+    desc: "An interactive Valorant-themed character-matching quiz with form inputs, a styled interface, and a personalized results page.",
     link: "form.html"
   },
   {
-    title: "Ex-bounty hunter — interactive fiction",
+    title: "Ex-bounty hunter — interactive fiction", group: "creative", summary: "A branching narrative implemented with p5.js, featuring dialogue interfaces and player-driven choices.",
     category: "game dev",
-    tags: ["narrative design", "godot", "pixel ui"],
+    tags: ["p5.js", "narrative design", "pixel ui"],
     gradient: ["#0B0F1A","#123B3B"],
     image: "replitss.png",
     desc: "A branching interactive fiction game about an ex-bounty hunter searching for a long-lost sister, with a terminal-style dialogue box and neon cyberpunk backdrop.",
     link: "replit.html"
   },
   {
-    title: "Storytime Chat",
+    title: "Storytime Chat", group: "creative", summary: "A conversational AI companion for exploring characters and missing details in a serialized story.",
     category: "ai / tools",
     tags: ["ai", "chatbot", "creative writing"],
     gradient: ["#FBEFE3","#F0C9A5"],
@@ -692,7 +698,7 @@ const projects = [ { title: "AccessLens", category: "web design", tags: ["access
     link: ""
   }, 
   {
-    title: "Wargames: Missile Launch",
+    title: "Wargames: Missile Launch", group: "creative", summary: "A branching p5.js game with interactive game states, player choices, and multiple endings.",
     category: "game dev",
     tags: ["p5.js", "p5.play", "interactive fiction"],
     gradient: ["#EDE7F6","#C7BEEA"],
@@ -710,7 +716,7 @@ const sites = [
   {
     name: "OneStream: Translation Pages in Sanity",
     url: "https://www.onestream.com/fr/solutions/workforce-planning/",
-    desc: "Updated and maintained translated pages on OneStream's website through the Sanity CMS, working within its content structure to keep multilingual pages accurate, consistent, and in sync with the English site..",
+    desc: "Updated and maintained translated pages on OneStream's website through the Sanity CMS, working within its content structure to keep multilingual pages accurate, consistent, and in sync with the English site.",
     study: "onestream-case-study.html"
   },
   {
@@ -723,7 +729,7 @@ const sites = [
 ];
 
 const grid = document.getElementById('projectGrid');
-const filtersEl = document.getElementById('filters');
+const creativeGrid = document.getElementById('creativeGrid');
 const overlay = document.getElementById('overlay');
 
 function gradCSS(g){ return `linear-gradient(135deg, ${g[0]}, ${g[1]})`; }
@@ -745,44 +751,30 @@ function projectMediaContent(p){
   if (p.cover === "elsewhere") {
     return '<div class="elsewhere-cover"><div class="elsewhere-brand-wrap"><img class="elsewhere-brand" src="assets/elsewhere/brand.webp" alt="Elsewhere — Make room for life" width="224" height="80"></div><div class="elsewhere-phones" aria-hidden="true"><img src="assets/elsewhere/dashboard.webp" width="390" height="868" alt=""><img src="assets/elsewhere/goals.webp" width="390" height="868" alt=""></div></div>';
   }
-  return p.image ? '' : 'project screenshot';
+  return p.image ? '' : '<span class="text-preview" aria-hidden="true">Interactive chatbot</span>';
 }
 
-function renderProjects(list){
-  grid.innerHTML = '';
-  list.forEach((p, i) => {
+function renderProjects(list, destination){
+  destination.innerHTML = '';
+  list.forEach(p => {
     const card = document.createElement('div');
     card.className = p.cover === 'elsewhere' ? 'card elsewhere-card' : p.cover === 'accesslens' ? 'card accesslens-card' : p.cover === 'uworld' ? 'card uworld-card' : p.cover === 'gafutures' ? 'card gafutures-card' : 'card';
     card.innerHTML = `
         <div class="card-media" style="background:${mediaCSS(p)}">${projectMediaContent(p)}</div>      <div class="card-body">
         <h3>${p.title}</h3>
-        <p>${p.desc.slice(0,90)}${p.desc.length>90?'…':''}</p>
+        <p>${p.summary || p.desc}</p>
         <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-        ${p.study ? `<button type="button" class="card-link card-details-button" aria-label="View ${p.title} details">&gt; view details</button>` : '<span class="card-link">&gt; view details</span>'}
-        ${p.directStudy ? `<div class="project-quick-links"><a class="card-link project-study-direct" href="${p.study}" aria-label="Read ${p.title} UI/UX case study">&gt; link to UI study</a>${p.link ? `<a class="card-link project-study-direct" href="${p.link.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.title} Figma prototype">&gt; prototype</a>` : ''}</div>` : ''}
+        <button type="button" class="card-link card-details-button" aria-label="View ${p.title} details">&gt; view details</button>
+        ${p.directStudy ? `<div class="project-quick-links"><a class="card-link project-study-direct" href="${p.study}" aria-label="Read ${p.title} UI/UX case study">&gt; link to UI study</a>${p.link ? `<a class="card-link project-study-direct" href="${p.link.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.title} Figma prototype">&gt; prototype</a>` : ''}</div>` : p.link ? `<a class="card-link project-study-direct" href="${p.link}" aria-label="Open ${p.title} project">&gt; open project</a>` : ''}
       </div>`;
-    card.addEventListener('click', (event) => { if (!event.target.closest('a')) openModal(p); });
-    grid.appendChild(card);
+    card.addEventListener('click', (event) => { if (!event.target.closest('a')) openModal(p,card.querySelector('.card-details-button')); });
+    destination.appendChild(card);
   });
 }
 
-function buildFilters(){
-  const cats = ['all', ...new Set(projects.map(p=>p.category))];
-  filtersEl.innerHTML = '';
-  cats.forEach(cat => {
-    const chip = document.createElement('button');
-    chip.className = 'chip' + (cat==='all' ? ' active' : '');
-    chip.textContent = cat;
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-      chip.classList.add('active');
-      renderProjects(cat==='all' ? projects : projects.filter(p=>p.category===cat));
-    });
-    filtersEl.appendChild(chip);
-  });
-}
-
-function openModal(p){
+let lastProjectTrigger = null;
+function openModal(p,trigger){
+  lastProjectTrigger = trigger;
   document.getElementById('modalMedia').style.background = mediaCSS(p);
   document.getElementById('modalMedia').innerHTML = projectMediaContent(p);
   document.getElementById('modalTitle').textContent = p.title;
@@ -802,19 +794,27 @@ if (p.study) {
   linkRow.append(studyLink);
 }
 overlay.classList.add('open');
+document.getElementById('modalClose').focus();
 }
-document.getElementById('modalClose').addEventListener('click', ()=>overlay.classList.remove('open'));
-overlay.addEventListener('click', e => { if(e.target===overlay) overlay.classList.remove('open'); });
-
-buildFilters();
-renderProjects(projects);
-
-/* ---------- hero nav: scroll to section, not a link jump ---------- */
-document.querySelectorAll('.hero-nav button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.getElementById(btn.dataset.target).scrollIntoView({ behavior: 'smooth' });
-  });
+function closeModal(){
+  overlay.classList.remove('open');
+  lastProjectTrigger?.focus();
+}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+overlay.addEventListener('click', e => { if(e.target===overlay) closeModal(); });
+document.addEventListener('keydown', e => {
+  if(!overlay.classList.contains('open')) return;
+  if(e.key === 'Escape'){e.preventDefault();closeModal();return;}
+  if(e.key === 'Tab'){
+    const focusables = [...overlay.querySelectorAll('button, a[href]')].filter(el=>el.getClientRects().length);
+    const first=focusables[0],last=focusables[focusables.length-1];
+    if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+  }
 });
+
+renderProjects(projects.filter(p => p.group === 'featured'), grid);
+renderProjects(projects.filter(p => p.group === 'creative'), creativeGrid);
 
 /* ---------- hero nav: dock to top of screen once hero scrolls away ---------- */
 const heroEl = document.getElementById('top');
@@ -833,7 +833,7 @@ sites.forEach(s => {
   const previewHTML = s.image
     ? `<div class="browser-frame-wrap"><img src="${s.image}" alt="${s.name} screenshot" style="width:100%;height:100%;object-fit:cover;display:block;"></div>`
     : s.url
-    ? `<div class="browser-frame-wrap"><iframe src="${s.url}" loading="lazy"></iframe></div>`
+    ? `<div class="browser-frame-wrap"><iframe src="${s.url}" loading="lazy" title="${s.name} website preview"></iframe></div>`
     : `<div class="browser-frame-wrap"><div class="placeholder-preview" style="background:${gradCSS(['#3E2E7A','#7C71C9'])}">no url set yet<br>&gt; add s.url in the script</div></div>`;
   el.innerHTML = `
     <div class="browser-bar">
@@ -855,12 +855,13 @@ sites.forEach(s => {
 /* ---------- resume: only wire up the embed if resume.pdf actually loads ---------- */
 fetch('resume.pdf', { method:'HEAD' }).then(res => {
   if(res.ok){
-    document.getElementById('resumeViewer').innerHTML = `<iframe src="resume.pdf"></iframe>`;
+    document.getElementById('resumeViewer').innerHTML = `<iframe src="resume.pdf" title="Soncera Adams resume"></iframe>`;
   }
 }).catch(()=>{ /* resume.pdf not present yet — placeholder stays */ });
 </script>
 
 </body>
 </html>
+
 
 
